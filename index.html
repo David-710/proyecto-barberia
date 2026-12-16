@@ -1,1766 +1,575 @@
 <!DOCTYPE html>
 <html lang="es-CO" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Proyecto Barbería | Reservas Online · Luxury Grooming</title>
-    
-    <!-- Google Fonts: Plus Jakarta Sans & Cinzel -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Lucide Icons CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto Barbería | Luxury Grooming & Reservas Online</title>
 
-    <!-- Configuración personalizada de Tailwind -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        display: ['"Cinzel"', 'serif'],
-                    },
-                    colors: {
-                        obsidian: '#0B0D11',
-                        charcoal: '#141820',
-                        slateDark: '#1C222D',
-                        gold: {
-                            DEFAULT: '#D4AF37',
-                            light: '#F3D06B',
-                            dark: '#AA8A26',
-                            amber: '#F59E0B'
-                        }
-                    },
-                    boxShadow: {
-                        'gold-glow': '0 0 25px -5px rgba(212, 175, 55, 0.25)',
-                        'card-dark': '0 10px 30px -10px rgba(0, 0, 0, 0.7)'
-                    }
-                }
-            }
-        }
-    </script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
 
-    <style>
-        /* Estilos base y scrollbar elegante */
-        body {
-            background-color: #0B0D11;
-            color: #F1F5F9;
-            overflow-x: hidden;
-        }
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0B0D11;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #272E3D;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #D4AF37;
-        }
-        /* Ocultar scrollbar en contenedores horizontales */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-        /* Animaciones suaves */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in {
-            animation: fadeIn 0.35s ease-out forwards;
-        }
-        /* Ticket perforado visual */
-        .ticket-divider {
-            background-image: linear-gradient(to right, rgba(212, 175, 55, 0.3) 50%, transparent 50%);
-            background-size: 12px 1px;
-            background-repeat: repeat-x;
-        }
-    </style>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: "#0B0D12",
+            charcoal: "#13161F",
+            slatecard: "#191D29",
+            gold: "#D4AF37",
+            "gold-light": "#F3D26B",
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', "sans-serif"],
+            serif: ['"Cinzel"', "serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Estilos personalizados -->
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="font-sans antialiased selection:bg-gold/30 selection:text-gold-light pb-24 lg:pb-0">
+<body class="bg-obsidian text-gray-100 font-sans antialiased selection:bg-gold/30 selection:text-gold-light pb-24 lg:pb-0">
 
-    <!-- ========================================== -->
-    <!-- 1. BARRA DE NAVEGACIÓN SUPERIOR FIJA       -->
-    <!-- ========================================== -->
-    <header class="fixed top-0 inset-x-0 z-40 bg-obsidian/85 backdrop-blur-md border-b border-white/10 transition-all">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-            <!-- Logo y Nombre -->
-            <a href="#inicio" class="flex items-center gap-3 group">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold via-gold-amber to-gold-dark p-[1px] shadow-gold-glow">
-                    <div class="w-full h-full bg-obsidian rounded-xl flex items-center justify-center">
-                        <i data-lucide="scissors" class="w-5 h-5 text-gold group-hover:rotate-12 transition-transform"></i>
-                    </div>
-                </div>
-                <div class="flex flex-col">
-                    <span class="font-display font-bold text-sm sm:text-base tracking-wider text-white leading-tight">PROYECTO BARBERÍA</span>
-                    <span class="text-[10px] uppercase tracking-[0.2em] text-gold font-semibold">Luxury Grooming</span>
-                </div>
-            </a>
+  <!-- =========================================================
+       1. BARRA DE NAVEGACIÓN SUPERIOR FIJA
+       ========================================================= -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-obsidian/85 backdrop-blur-md border-b border-white/10 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-lg border border-gold/70 bg-charcoal flex items-center justify-center text-gold group-hover:bg-gold/10 transition">
+          <i data-lucide="scissors" class="w-4 h-4"></i>
+        </div>
+        <div class="leading-tight">
+          <span class="block font-serif text-sm sm:text-base font-bold tracking-wider text-white">PROYECTO BARBERÍA</span>
+          <span class="block text-[10px] tracking-[0.22em] text-gold font-semibold uppercase">Luxury Grooming</span>
+        </div>
+      </a>
 
-            <!-- Navegación rápida (Escritorio) -->
-            <nav class="hidden md:flex items-center gap-1 lg:gap-2">
-                <a href="#servicios" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-gold transition-colors rounded-lg hover:bg-white/5">Servicios</a>
-                <a href="#barberos" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-gold transition-colors rounded-lg hover:bg-white/5">Barberos</a>
-                <a href="#galeria" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-gold transition-colors rounded-lg hover:bg-white/5">Galería</a>
-                <a href="#resenas" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-gold transition-colors rounded-lg hover:bg-white/5">Reseñas</a>
-                <a href="#horarios" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-gold transition-colors rounded-lg hover:bg-white/5">Horarios</a>
-            </nav>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
+        <a href="#servicios" class="hover:text-gold transition">Servicios</a>
+        <a href="#barberos" class="hover:text-gold transition">Barberos</a>
+        <a href="#galeria" class="hover:text-gold transition">Galería</a>
+        <a href="#resenas" class="hover:text-gold transition">Reseñas</a>
+        <a href="#horarios" class="hover:text-gold transition">Horarios</a>
+      </nav>
 
-            <!-- Botón Mis Citas -->
+      <button
+        id="btnOpenAppointments"
+        type="button"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal border border-white/10 hover:border-gold/60 text-sm font-semibold text-white transition"
+      >
+        <i data-lucide="calendar-check" class="w-4 h-4 text-gold"></i>
+        <span>Mis Citas</span>
+        <span id="appointmentsBadge" class="ml-0.5 px-2 py-0.5 text-xs font-bold rounded-full bg-gold text-obsidian">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. ENCABEZADO / PERFIL DEL NEGOCIO (PATRÓN BEUNIK)
+       ========================================================= -->
+  <section id="inicio" class="pt-16">
+    <!-- Banner con fondo de barbería -->
+    <div class="relative h-56 sm:h-72 w-full overflow-hidden">
+      <img
+        src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1800&q=80"
+        alt="Interior de Proyecto Barbería"
+        class="w-full h-full object-cover object-center scale-105 brightness-50"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/50 to-transparent"></div>
+
+      <!-- Indicador de estado -->
+      <div class="absolute top-4 right-4 sm:top-6 sm:right-8">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-obsidian/80 backdrop-blur-md border border-emerald-500/40 text-emerald-400 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Abierto ahora · 8:00 AM - 8:00 PM
+        </div>
+      </div>
+    </div>
+
+    <!-- Tarjeta flotante del perfil -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-20 relative z-10">
+      <div class="bg-charcoal/95 backdrop-blur-xl border border-white/10 rounded-2xl p-5 sm:p-7 shadow-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+          <!-- Logo cuadrado dorado -->
+          <div class="relative shrink-0">
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-obsidian border-2 border-gold flex flex-col items-center justify-center text-center shadow-lg shadow-gold/10">
+              <i data-lucide="crown" class="w-5 h-5 text-gold mb-1"></i>
+              <span class="font-serif text-[11px] font-bold tracking-widest text-white">PROYECTO</span>
+              <span class="text-[9px] tracking-[0.2em] text-gold">EST. 2021</span>
+            </div>
+            <span class="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-obsidian border border-gold flex items-center justify-center text-gold" title="Verificado">
+              <i data-lucide="badge-check" class="w-4 h-4"></i>
+            </span>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="font-serif text-2xl sm:text-3xl font-bold tracking-wide text-white">PROYECTO BARBERÍA</h1>
+              <span class="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/40 text-gold-light text-xs font-semibold">
+                Premium Studio
+              </span>
+            </div>
+
+            <p class="text-gray-400 text-sm sm:text-base mt-1.5 max-w-2xl">
+              Precisión artesanal, rituales de barba con toalla caliente y estilo masculino de alto nivel. Tu imagen, nuestra firma.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-3 text-xs sm:text-sm text-gray-300">
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                <strong id="avgRating" class="text-white">5.0</strong>
+                <span class="text-gray-400">(<span id="reviewCount">128</span> reseñas)</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="calendar" class="w-4 h-4 text-gold"></i>
+                <strong id="bookingCount" class="text-white">+1,240</strong>
+                <span class="text-gray-400">agendamientos</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-4 h-4 text-gold"></i>
+                <span class="text-gray-300">San Gil, Santander, Colombia</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botones Seguir y Compartir -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button
+            id="btnFollow"
+            type="button"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold to-gold-light text-obsidian font-bold text-sm hover:brightness-110 transition shadow-lg shadow-gold/15"
+          >
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+            <span id="followText">Seguir</span>
+            <span id="followersCount" class="px-2 py-0.5 rounded-md bg-obsidian/20 text-xs font-bold">482</span>
+          </button>
+
+          <button
+            id="btnShare"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slatecard border border-white/10 hover:border-gold/50 text-sm font-semibold text-gray-200 transition"
+          >
+            <i data-lucide="share-2" class="w-4 h-4 text-gold"></i>
+            <span>Compartir</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. CATÁLOGO DE SERVICIOS + PANEL STICKY DE RESERVA
+       ========================================================= -->
+  <main id="servicios" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Columna izquierda: Buscador, Filtros y Lista de Servicios -->
+      <div class="lg:col-span-8">
+        <div class="mb-6">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="sparkles" class="w-5 h-5 text-gold"></i>
+            <h2 class="text-2xl font-bold text-white">Catálogo de Servicios</h2>
+          </div>
+          <p class="text-gray-400 text-sm mt-1">Selecciona uno o varios servicios para armar tu cita ideal.</p>
+        </div>
+
+        <!-- Buscador -->
+        <div class="relative mb-4">
+          <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+          <input
+            id="serviceSearch"
+            type="text"
+            placeholder="Busca tu servicio: fade, barba, limpieza, VIP..."
+            autocomplete="off"
+            class="w-full pl-11 pr-4 py-3 rounded-xl bg-charcoal border border-white/10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold/70 transition"
+          />
+        </div>
+
+        <!-- Filtros por categoría -->
+        <div id="categoryChips" class="flex flex-wrap gap-2 mb-6"></div>
+
+        <!-- Lista de servicios -->
+        <div id="servicesList" class="space-y-3.5"></div>
+      </div>
+
+      <!-- Columna derecha: Panel Sticky Tu Reserva -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-24">
+        <div class="bg-charcoal border border-white/10 rounded-2xl p-6 shadow-2xl">
+          <div class="flex items-center justify-between pb-4 border-b border-white/10">
             <div class="flex items-center gap-2">
-                <button onclick="openMyAppointmentsDrawer()" class="relative flex items-center gap-2 px-3.5 py-2 rounded-xl bg-charcoal hover:bg-slateDark border border-white/10 hover:border-gold/50 text-sm font-semibold text-white transition-all active:scale-95">
-                    <i data-lucide="calendar-check" class="w-4 h-4 text-gold"></i>
-                    <span>Mis Citas</span>
-                    <span id="nav-appointments-badge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-gold text-obsidian text-xs font-extrabold flex items-center justify-center">0</span>
-                </button>
+              <i data-lucide="shopping-bag" class="w-5 h-5 text-gold"></i>
+              <h3 class="text-lg font-bold text-white">Tu Reserva</h3>
             </div>
-        </div>
-    </header>
+            <span id="summaryCountBadge" class="px-2.5 py-1 rounded-full bg-slatecard border border-white/10 text-xs font-semibold text-gray-300">
+              0 servicios
+            </span>
+          </div>
 
-    <!-- ========================================== -->
-    <!-- 2. ENCABEZADO / PERFIL DEL NEGOCIO (BEUNIK)-->
-    <!-- ========================================== -->
-    <section id="inicio" class="pt-16">
-        <!-- Banner superior con overlay -->
-        <div class="relative h-52 sm:h-64 md:h-72 w-full overflow-hidden bg-charcoal">
-            <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1600&q=80" 
-                 alt="Interior de Proyecto Barbería" 
-                 onerror="this.src='https://placehold.co/1600x500/141820/D4AF37?text=PROYECTO+BARBERIA+LUXURY+GROOMING'"
-                 class="w-full h-full object-cover object-center opacity-60 scale-105">
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/70 to-obsidian/30"></div>
-            
-            <!-- Badge superior derecho de estado -->
-            <div class="absolute top-4 right-4 sm:top-6 sm:right-8 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-obsidian/80 backdrop-blur-md border border-emerald-500/30 text-xs font-semibold text-emerald-400">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Abierto ahora · 8:00 AM - 8:00 PM</span>
+          <div id="summaryItems" class="py-5 space-y-3 max-h-72 overflow-y-auto custom-scroll">
+            <div class="text-center py-6">
+              <p class="text-sm text-gray-400 font-medium">Aún no has agregado servicios.</p>
+              <p class="text-xs text-gray-500 mt-1">Haz clic en "+ Agregar" en el catálogo.</p>
             </div>
-        </div>
+          </div>
 
-        <!-- Tarjeta de Perfil del Negocio -->
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-20 sm:-mt-24 relative z-10">
-            <div class="bg-charcoal/95 backdrop-blur-xl border border-white/10 rounded-3xl p-5 sm:p-8 shadow-card-dark">
-                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-                    
-                    <!-- Info Principal -->
-                    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
-                        <!-- Avatar del Negocio -->
-                        <div class="relative shrink-0">
-                            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-br from-gold via-gold-amber to-gold-dark p-[2px] shadow-gold-glow">
-                                <div class="w-full h-full bg-obsidian rounded-2xl flex flex-col items-center justify-center text-center p-2">
-                                    <i data-lucide="scissors" class="w-9 h-9 text-gold mb-1"></i>
-                                    <span class="font-display text-[10px] font-bold tracking-widest text-white">PROYECTO</span>
-                                    <span class="text-[8px] tracking-[0.2em] text-gold">EST. 2021</span>
-                                </div>
-                            </div>
-                            <div title="Negocio Verificado" class="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-obsidian border-2 border-charcoal flex items-center justify-center">
-                                <i data-lucide="badge-check" class="w-5 h-5 text-sky-400 fill-sky-400/20"></i>
-                            </div>
-                        </div>
-
-                        <!-- Nombre, Calificación y Detalles -->
-                        <div class="space-y-2">
-                            <div class="flex flex-wrap items-center gap-2.5">
-                                <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-wide">Proyecto Barbería</h1>
-                                <span class="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-semibold">Premium Studio</span>
-                            </div>
-                            
-                            <p class="text-slate-300 text-sm sm:text-base max-w-2xl">
-                                Precisión artesanal, rituales de barba con toalla caliente y estilo masculino de alto nivel. Tu imagen, nuestra firma.
-                            </p>
-
-                            <!-- Métricas estilo Beunik -->
-                            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs sm:text-sm text-slate-300">
-                                <div class="flex items-center gap-1.5 font-semibold text-white">
-                                    <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
-                                    <span id="hero-rating-avg">5.0</span>
-                                    <span class="text-slate-400 font-normal">(<span id="hero-rating-count">128</span> reseñas)</span>
-                                </div>
-                                <div class="flex items-center gap-1.5">
-                                    <i data-lucide="calendar-check-2" class="w-4 h-4 text-gold"></i>
-                                    <span><strong class="text-white">+1,240</strong> agendamientos</span>
-                                </div>
-                                <div class="flex items-center gap-1.5">
-                                    <i data-lucide="map-pin" class="w-4 h-4 text-gold"></i>
-                                    <span>San Gil, Santander, Colombia</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Botones de Acción (Seguir y Compartir) -->
-                    <div class="flex items-center gap-3 self-stretch sm:self-auto">
-                        <button id="btn-follow" onclick="toggleFollow()" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gold hover:bg-gold-light text-obsidian font-bold text-sm transition-all active:scale-95 shadow-gold-glow">
-                            <i id="follow-icon" data-lucide="plus" class="w-4 h-4"></i>
-                            <span id="follow-text">Seguir</span>
-                            <span id="follow-count" class="ml-1 px-2 py-0.5 rounded-md bg-obsidian/15 text-xs font-extrabold">482</span>
-                        </button>
-                        <button onclick="shareProfile()" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slateDark hover:bg-white/10 border border-white/10 text-white font-semibold text-sm transition-all active:scale-95" title="Compartir enlace">
-                            <i data-lucide="share-2" class="w-4 h-4 text-gold"></i>
-                            <span class="hidden sm:inline">Compartir</span>
-                        </button>
-                    </div>
-                </div>
+          <div class="pt-4 border-t border-white/10 space-y-2.5">
+            <div class="flex items-center justify-between text-sm text-gray-400">
+              <span>Duración estimada</span>
+              <strong id="summaryDuration" class="text-white">0 min</strong>
             </div>
-        </div>
-    </section>
-
-    <!-- ========================================== -->
-    <!-- 3. CATÁLOGO DE SERVICIOS + PANEL STICKY    -->
-    <!-- ========================================== -->
-    <main id="servicios" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
-            <!-- Columna Izquierda: Buscador, Filtros y Lista de Servicios -->
-            <div class="lg:col-span-8 space-y-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                        <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2.5">
-                            <i data-lucide="sparkles" class="w-5 h-5 text-gold"></i>
-                            Catálogo de Servicios
-                        </h2>
-                        <p class="text-sm text-slate-400 mt-0.5">Selecciona uno o varios servicios para armar tu cita ideal.</p>
-                    </div>
-                </div>
-
-                <!-- Buscador en tiempo real -->
-                <div class="relative">
-                    <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                    <input type="text" id="service-search" oninput="renderServices()" placeholder="Busca tu servicio: fade, barba, limpieza, VIP..." 
-                           class="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-charcoal border border-white/10 focus:border-gold/70 focus:ring-2 focus:ring-gold/20 text-white placeholder-slate-400 text-sm outline-none transition-all">
-                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-white rounded-lg">
-                        <i data-lucide="x" class="w-4 h-4"></i>
-                    </button>
-                </div>
-
-                <!-- Pills de Categorías -->
-                <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-                    <!-- Generado dinámicamente por JS -->
-                </div>
-
-                <!-- Lista de Tarjetas de Servicios -->
-                <div id="services-list" class="grid grid-cols-1 gap-4">
-                    <!-- Generado dinámicamente por JS -->
-                </div>
-
-                <!-- Estado vacío de búsqueda -->
-                <div id="services-empty" class="hidden text-center py-12 px-4 bg-charcoal/50 border border-white/5 rounded-2xl">
-                    <i data-lucide="search-x" class="w-10 h-10 text-slate-500 mx-auto mb-3"></i>
-                    <h3 class="text-white font-semibold">No encontramos ese servicio</h3>
-                    <p class="text-slate-400 text-sm mt-1">Intenta buscar con otra palabra o selecciona la categoría "Todos".</p>
-                    <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-gold/15 text-gold text-sm font-semibold hover:bg-gold/25 transition-colors">
-                        Ver todos los servicios
-                    </button>
-                </div>
+            <div class="flex items-center justify-between text-base">
+              <span class="font-semibold text-white">Total estimado</span>
+              <strong id="summaryPrice" class="text-xl font-bold text-gold-light">$ 0</strong>
             </div>
+          </div>
 
-            <!-- Columna Derecha: Panel Lateral Sticky de Resumen (Escritorio) -->
-            <aside class="hidden lg:block lg:col-span-4 sticky top-24">
-                <div class="bg-charcoal border border-white/10 rounded-3xl p-6 shadow-card-dark space-y-5">
-                    <div class="flex items-center justify-between border-b border-white/10 pb-4">
-                        <h3 class="font-bold text-lg text-white flex items-center gap-2">
-                            <i data-lucide="shopping-bag" class="w-5 h-5 text-gold"></i>
-                            Tu Reserva
-                        </h3>
-                        <span id="desktop-cart-count" class="px-2.5 py-0.5 rounded-full bg-white/5 text-xs font-semibold text-slate-300">0 servicios</span>
-                    </div>
+          <button
+            id="btnStartBooking"
+            type="button"
+            disabled
+            class="mt-5 w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-gold to-gold-light text-obsidian font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-35 disabled:cursor-not-allowed hover:brightness-110 transition"
+          >
+            <span>Continuar reserva</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
 
-                    <!-- Lista de servicios seleccionados -->
-                    <div id="desktop-cart-items" class="space-y-3 max-h-64 overflow-y-auto pr-1">
-                        <!-- Estado vacío inicial -->
-                        <div class="text-center py-8 text-slate-400">
-                            <i data-lucide="scissors" class="w-8 h-8 mx-auto mb-2 opacity-40"></i>
-                            <p class="text-sm">Aún no has agregado servicios.</p>
-                            <p class="text-xs text-slate-500 mt-1">Haz clic en "+ Agregar" en el catálogo.</p>
-                        </div>
-                    </div>
-
-                    <!-- Totales -->
-                    <div class="border-t border-white/10 pt-4 space-y-2.5">
-                        <div class="flex items-center justify-between text-sm text-slate-400">
-                            <span>Duración estimada</span>
-                            <span id="desktop-cart-duration" class="text-white font-medium">0 min</span>
-                        </div>
-                        <div class="flex items-center justify-between text-base">
-                            <span class="font-semibold text-slate-200">Total estimado</span>
-                            <span id="desktop-cart-total" class="text-xl font-extrabold text-gold">$ 0</span>
-                        </div>
-                    </div>
-
-                    <!-- Botón Continuar -->
-                    <button id="desktop-checkout-btn" onclick="openBookingModal()" disabled 
-                            class="w-full py-3.5 px-5 rounded-2xl bg-gold hover:bg-gold-light disabled:bg-slateDark disabled:text-slate-500 disabled:cursor-not-allowed text-obsidian font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-gold-glow disabled:shadow-none active:scale-[0.98]">
-                        <span>Continuar reserva</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </button>
-
-                    <p class="text-[11px] text-center text-slate-500 flex items-center justify-center gap-1.5">
-                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-500"></i>
-                        Pago directo en barbería · Sin cargos ocultos
-                    </p>
-                </div>
-            </aside>
+          <p class="text-[11px] text-gray-500 text-center mt-3">
+            Pago directo en barbería · Sin cargos ocultos
+          </p>
         </div>
-    </main>
+      </aside>
+    </div>
+  </main>
 
-    <!-- ========================================== -->
-    <!-- 4. NUESTRO EQUIPO DE BARBEROS              -->
-    <!-- ========================================== -->
-    <section id="barberos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-white/5">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-                <span class="text-gold text-xs font-bold uppercase tracking-[0.2em]">Maestros del Estilo</span>
-                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Nuestro Equipo de Barberos</h2>
-            </div>
-            <p class="text-sm text-slate-400 max-w-md">Profesionales certificados en visagismo, degradados de precisión y cuidado facial masculino.</p>
-        </div>
+  <!-- =========================================================
+       4. NUESTRO EQUIPO DE BARBEROS
+       ========================================================= -->
+  <section id="barberos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-white/5">
+    <div class="mb-8">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Maestros del Estilo</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Nuestro Equipo de Barberos</h2>
+      <p class="text-gray-400 text-sm mt-1">Profesionales certificados en fade, barbería clásica y asesoría de imagen.</p>
+    </div>
+    <div id="teamGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
 
-        <div id="barbers-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <!-- Generado dinámicamente por JS -->
-        </div>
-    </section>
+  <!-- =========================================================
+       5. GALERÍA DE TRABAJOS
+       ========================================================= -->
+  <section id="galeria" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-white/5">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Portafolio</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Galería de Trabajos</h2>
+      </div>
+      <div id="galleryFilters" class="flex flex-wrap gap-2"></div>
+    </div>
+    <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </section>
 
-    <!-- ========================================== -->
-    <!-- 5. GALERÍA DE ESTILOS                      -->
-    <!-- ========================================== -->
-    <section id="galeria" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-white/5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-            <div>
-                <span class="text-gold text-xs font-bold uppercase tracking-[0.2em]">Portafolio</span>
-                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Galería de Estilos</h2>
-            </div>
-            <!-- Filtros de Galería -->
-            <div id="gallery-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-                <button onclick="filterGallery('Todos')" data-gfilter="Todos" class="gallery-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-gold text-obsidian transition-all">Todos</button>
-                <button onclick="filterGallery('Cortes')" data-gfilter="Cortes" class="gallery-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-charcoal text-slate-300 border border-white/10 hover:border-gold/50 transition-all">Skin Fade</button>
-                <button onclick="filterGallery('Barba')" data-gfilter="Barba" class="gallery-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-charcoal text-slate-300 border border-white/10 hover:border-gold/50 transition-all">Barba Esculpida</button>
-                <button onclick="filterGallery('Color')" data-gfilter="Color" class="gallery-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-charcoal text-slate-300 border border-white/10 hover:border-gold/50 transition-all">Color</button>
-                <button onclick="filterGallery('Facial')" data-gfilter="Facial" class="gallery-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-charcoal text-slate-300 border border-white/10 hover:border-gold/50 transition-all">Ritual Facial</button>
-            </div>
-        </div>
+  <!-- =========================================================
+       6. RESEÑAS DE CLIENTES
+       ========================================================= -->
+  <section id="resenas" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-white/5">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-5">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Testimonios</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Opiniones Verificadas</h2>
+        <p class="text-gray-400 text-sm mt-2 mb-6">¿Ya nos visitaste? Comparte tu experiencia con la comunidad.</p>
 
-        <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <!-- Generado dinámicamente por JS -->
-        </div>
-    </section>
+        <form id="reviewForm" class="bg-charcoal border border-white/10 rounded-2xl p-6 space-y-4">
+          <h3 class="font-bold text-white">Escribir una reseña</h3>
+          <div>
+            <label for="reviewName" class="block text-xs font-semibold text-gray-400 mb-1.5">Tu nombre</label>
+            <input
+              id="reviewName"
+              type="text"
+              required
+              placeholder="Ej: Andrés Gómez"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white focus:outline-none focus:border-gold/70"
+            />
+          </div>
+          <div>
+            <label for="reviewStars" class="block text-xs font-semibold text-gray-400 mb-1.5">Calificación</label>
+            <select
+              id="reviewStars"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white focus:outline-none focus:border-gold/70"
+            >
+              <option value="5">★★★★★ (5.0 - Excelente)</option>
+              <option value="4">★★★★☆ (4.0 - Muy bueno)</option>
+              <option value="3">★★★☆☆ (3.0 - Bueno)</option>
+            </select>
+          </div>
+          <div>
+            <label for="reviewComment" class="block text-xs font-semibold text-gray-400 mb-1.5">Comentario</label>
+            <textarea
+              id="reviewComment"
+              rows="3"
+              required
+              placeholder="Cuéntanos qué tal te pareció el servicio..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white focus:outline-none focus:border-gold/70"
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="w-full py-2.5 rounded-xl bg-gradient-to-r from-gold to-gold-light text-obsidian font-bold text-sm hover:brightness-110 transition"
+          >
+            Publicar Reseña
+          </button>
+        </form>
+      </div>
 
-    <!-- ========================================== -->
-    <!-- 6. RESEÑAS DE CLIENTES                     -->
-    <!-- ========================================== -->
-    <section id="resenas" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-white/5">
-        <div class="mb-8">
-            <span class="text-gold text-xs font-bold uppercase tracking-[0.2em]">Testimonios Reales</span>
-            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Reseñas de Clientes</h2>
-        </div>
+      <div class="lg:col-span-7">
+        <div id="reviewsList" class="space-y-4"></div>
+      </div>
+    </div>
+  </section>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <!-- Resumen de Calificaciones + Formulario -->
-            <div class="lg:col-span-5 space-y-6">
-                <div class="bg-charcoal border border-white/10 rounded-3xl p-6">
-                    <div class="flex items-center gap-5 mb-6">
-                        <div class="text-center">
-                            <div id="reviews-avg-big" class="text-5xl font-extrabold text-white">5.0</div>
-                            <div class="flex items-center justify-center gap-0.5 text-gold my-1">
-                                <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
-                                <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
-                                <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
-                                <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
-                                <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
-                            </div>
-                            <div class="text-xs text-slate-400"><span id="reviews-total-count">128</span> opiniones</div>
-                        </div>
-                        <div class="flex-1 space-y-2 text-xs">
-                            <div class="flex items-center gap-2">
-                                <span class="w-3 text-slate-300">5</span>
-                                <div class="flex-1 h-2 bg-obsidian rounded-full overflow-hidden"><div class="h-full bg-gold w-[94%] rounded-full"></div></div>
-                                <span class="w-8 text-right text-slate-400">94%</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span class="w-3 text-slate-300">4</span>
-                                <div class="flex-1 h-2 bg-obsidian rounded-full overflow-hidden"><div class="h-full bg-gold/70 w-[5%] rounded-full"></div></div>
-                                <span class="w-8 text-right text-slate-400">5%</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span class="w-3 text-slate-300">3</span>
-                                <div class="flex-1 h-2 bg-obsidian rounded-full overflow-hidden"><div class="h-full bg-gold/40 w-[1%] rounded-full"></div></div>
-                                <span class="w-8 text-right text-slate-400">1%</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span class="w-3 text-slate-300">2</span>
-                                <div class="flex-1 h-2 bg-obsidian rounded-full overflow-hidden"><div class="h-full bg-slate-700 w-[0%] rounded-full"></div></div>
-                                <span class="w-8 text-right text-slate-400">0%</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span class="w-3 text-slate-300">1</span>
-                                <div class="flex-1 h-2 bg-obsidian rounded-full overflow-hidden"><div class="h-full bg-slate-700 w-[0%] rounded-full"></div></div>
-                                <span class="w-8 text-right text-slate-400">0%</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Formulario para nueva reseña -->
-                    <form id="review-form" onsubmit="submitReview(event)" class="border-t border-white/10 pt-5 space-y-3">
-                        <h3 class="text-sm font-bold text-white">Deja tu opinión</h3>
-                        <div class="flex items-center gap-1" id="star-selector">
-                            <!-- Estrellas interactivas -->
-                            <button type="button" onclick="setReviewRating(1)" class="review-star p-1 text-gold"><i data-lucide="star" class="w-5 h-5 fill-gold"></i></button>
-                            <button type="button" onclick="setReviewRating(2)" class="review-star p-1 text-gold"><i data-lucide="star" class="w-5 h-5 fill-gold"></i></button>
-                            <button type="button" onclick="setReviewRating(3)" class="review-star p-1 text-gold"><i data-lucide="star" class="w-5 h-5 fill-gold"></i></button>
-                            <button type="button" onclick="setReviewRating(4)" class="review-star p-1 text-gold"><i data-lucide="star" class="w-5 h-5 fill-gold"></i></button>
-                            <button type="button" onclick="setReviewRating(5)" class="review-star p-1 text-gold"><i data-lucide="star" class="w-5 h-5 fill-gold"></i></button>
-                        </div>
-                        <input type="text" id="review-author" required placeholder="Tu nombre" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 focus:border-gold text-sm text-white outline-none">
-                        <textarea id="review-comment" required rows="2" placeholder="Cuéntanos cómo fue tu experiencia..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 focus:border-gold text-sm text-white outline-none resize-none"></textarea>
-                        <button type="submit" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-gold hover:text-obsidian text-white font-semibold text-sm transition-all">
-                            Publicar reseña
-                        </button>
-                    </form>
-                </div>
-            </div>
-
-            <!-- Lista de Comentarios -->
-            <div id="reviews-list" class="lg:col-span-7 space-y-4">
-                <!-- Generado dinámicamente por JS -->
-            </div>
-        </div>
-    </section>
-
-    <!-- ========================================== -->
-    <!-- 7. UBICACIÓN, HORARIOS Y CONTACTO          -->
-    <!-- ========================================== -->
-    <section id="horarios" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-white/5">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <!-- Horarios de Atención -->
-            <div class="bg-charcoal border border-white/10 rounded-3xl p-6 sm:p-8">
-                <h2 class="text-xl font-bold text-white flex items-center gap-2.5 mb-6">
-                    <i data-lucide="clock" class="w-5 h-5 text-gold"></i>
-                    Horarios de Atención
-                </h2>
-                <div class="space-y-3 text-sm">
-                    <div class="flex justify-between py-2.5 border-b border-white/5">
-                        <span class="text-slate-300">Lunes a Viernes</span>
-                        <span class="font-semibold text-white">8:00 AM - 8:00 PM</span>
-                    </div>
-                    <div class="flex justify-between py-2.5 border-b border-white/5">
-                        <span class="text-slate-300">Sábados</span>
-                        <span class="font-semibold text-white">8:00 AM - 8:30 PM</span>
-                    </div>
-                    <div class="flex justify-between py-2.5 border-b border-white/5">
-                        <span class="text-slate-300">Domingos y Festivos</span>
-                        <span class="font-semibold text-gold">9:00 AM - 4:00 PM</span>
-                    </div>
-                </div>
-                <div class="mt-6 p-4 rounded-2xl bg-obsidian/70 border border-white/5 flex items-start gap-3">
-                    <i data-lucide="info" class="w-5 h-5 text-gold shrink-0 mt-0.5"></i>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Te recomendamos llegar 5 minutos antes de tu cita. Si necesitas reprogramar, puedes hacerlo directamente desde el botón <strong class="text-white">"Mis Citas"</strong>.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Ubicación y Contacto Directo -->
-            <div class="bg-charcoal border border-white/10 rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
-                <div>
-                    <h2 class="text-xl font-bold text-white flex items-center gap-2.5 mb-6">
-                        <i data-lucide="map-pin" class="w-5 h-5 text-gold"></i>
-                        Ubicación y Contacto
-                    </h2>
-                    <div class="space-y-4 text-sm text-slate-300">
-                        <div class="flex items-start gap-3">
-                            <div class="w-9 h-9 rounded-xl bg-obsidian flex items-center justify-center shrink-0 border border-white/10">
-                                <i data-lucide="navigation" class="w-4 h-4 text-gold"></i>
-                            </div>
-                            <div>
-                                <p class="font-semibold text-white">Sede Principal - Santander</p>
-                                <p class="text-slate-400">Calle 12 # 9-45, Centro · San Gil, Santander, Colombia</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <div class="w-9 h-9 rounded-xl bg-obsidian flex items-center justify-center shrink-0 border border-white/10">
-                                <i data-lucide="phone" class="w-4 h-4 text-gold"></i>
-                            </div>
-                            <div>
-                                <p class="font-semibold text-white">Línea de Atención y WhatsApp</p>
-                                <p class="text-slate-400">+57 315 840 2290</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <div class="w-9 h-9 rounded-xl bg-obsidian flex items-center justify-center shrink-0 border border-white/10">
-                                <i data-lucide="credit-card" class="w-4 h-4 text-gold"></i>
-                            </div>
-                            <div>
-                                <p class="font-semibold text-white">Métodos de Pago Aceptados</p>
-                                <p class="text-slate-400">Efectivo, Nequi, Daviplata, Tarjetas Débito y Crédito</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="https://wa.me/573158402290?text=Hola%20Proyecto%20Barber%C3%ADa%2C%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20servicios." target="_blank" rel="noopener noreferrer" 
-                       class="flex-1 flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-all">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i>
-                        Escribir por WhatsApp
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="border-t border-white/10 bg-charcoal/50 mt-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-            <div class="flex items-center gap-2">
-                <i data-lucide="scissors" class="w-4 h-4 text-gold"></i>
-                <span class="font-display font-bold text-white tracking-wider">PROYECTO BARBERÍA</span>
-            </div>
-            <p>© <span id="current-year">2026</span> Proyecto Barbería. Todos los derechos reservados.</p>
-        </div>
-    </footer>
-
-    <!-- ========================================== -->
-    <!-- BARRA FIJA INFERIOR PARA MÓVIL             -->
-    <!-- ========================================== -->
-    <div id="mobile-cart-bar" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-charcoal/95 backdrop-blur-lg border-t border-white/15 px-4 py-3 transform translate-y-full transition-transform duration-300 shadow-[0_-10px_30px_rgba(0,0,0,0.6)]">
-        <div class="flex items-center justify-between gap-4 max-w-lg mx-auto">
-            <div>
-                <div class="flex items-center gap-2 text-xs text-slate-400">
-                    <span id="mobile-cart-count" class="font-semibold text-white">0 servicios</span>
-                    <span>•</span>
-                    <span id="mobile-cart-duration">0 min</span>
-                </div>
-                <div id="mobile-cart-total" class="text-lg font-extrabold text-gold">$ 0</div>
-            </div>
-            <button onclick="openBookingModal()" class="px-6 py-3 rounded-xl bg-gold hover:bg-gold-light text-obsidian font-bold text-sm flex items-center gap-2 shadow-gold-glow active:scale-95 transition-all">
-                <span>Continuar</span>
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
-        </div>
+  <!-- =========================================================
+       7. HORARIOS Y UBICACIÓN
+       ========================================================= -->
+  <section id="horarios" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-white/5">
+    <div class="mb-8">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Visítanos</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Horarios y Ubicación</h2>
     </div>
 
-    <!-- ========================================== -->
-    <!-- MODAL DE RESERVA MULTI-PASO (4 PASOS)      -->
-    <!-- ========================================== -->
-    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm">
-        <div class="bg-charcoal border border-white/15 rounded-3xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-fade-in">
-            
-            <!-- Header del Modal -->
-            <div class="px-5 sm:px-6 py-4 border-b border-white/10 flex items-center justify-between bg-obsidian/50">
-                <div>
-                    <h3 class="font-bold text-lg text-white">Agendar tu Cita</h3>
-                    <p id="modal-step-subtitle" class="text-xs text-gold">Paso 1 de 4 · Elige tu barbero</p>
-                </div>
-                <button onclick="closeBookingModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <!-- Barra de Progreso -->
-            <div class="px-6 pt-4 pb-2 bg-obsidian/30">
-                <div class="grid grid-cols-4 gap-2">
-                    <div id="step-bar-1" class="h-1.5 rounded-full bg-gold transition-all"></div>
-                    <div id="step-bar-2" class="h-1.5 rounded-full bg-white/10 transition-all"></div>
-                    <div id="step-bar-3" class="h-1.5 rounded-full bg-white/10 transition-all"></div>
-                    <div id="step-bar-4" class="h-1.5 rounded-full bg-white/10 transition-all"></div>
-                </div>
-            </div>
-
-            <!-- Contenido dinámico de los pasos -->
-            <div id="booking-modal-body" class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-5">
-                
-                <!-- PASO 1: SELECCIÓN DE BARBERO -->
-                <div id="booking-step-1" class="space-y-4">
-                    <h4 class="text-sm font-semibold text-slate-300">¿Con quién deseas atenderte?</h4>
-                    <div id="modal-barbers-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <!-- Generado por JS -->
-                    </div>
-                </div>
-
-                <!-- PASO 2: FECHA Y HORA -->
-                <div id="booking-step-2" class="hidden space-y-6">
-                    <div>
-                        <h4 class="text-sm font-semibold text-slate-300 mb-3">Selecciona el día</h4>
-                        <div id="modal-dates-list" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2">
-                            <!-- Generado por JS -->
-                        </div>
-                    </div>
-
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between">
-                            <h4 class="text-sm font-semibold text-slate-300">Horarios disponibles</h4>
-                            <span class="text-[11px] text-slate-400">Duración: <strong id="step2-duration" class="text-gold">0 min</strong></span>
-                        </div>
-                        
-                        <div id="modal-times-container" class="space-y-4">
-                            <!-- Mañana, Tarde, Noche generados por JS -->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PASO 3: DATOS DEL CLIENTE -->
-                <div id="booking-step-3" class="hidden space-y-4">
-                    <div class="p-4 rounded-2xl bg-obsidian/70 border border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <div class="space-y-0.5">
-                            <p class="text-slate-400">Resumen seleccionado:</p>
-                            <p id="step3-summary-text" class="text-white font-semibold"></p>
-                        </div>
-                        <span id="step3-summary-total" class="text-base font-extrabold text-gold"></span>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nombre completo *</label>
-                            <input type="text" id="client-name" placeholder="Ej. Carlos Mendoza" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 focus:border-gold text-sm text-white outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Teléfono / WhatsApp *</label>
-                            <input type="tel" id="client-phone" placeholder="Ej. 315 000 0000" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 focus:border-gold text-sm text-white outline-none">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Correo electrónico (opcional)</label>
-                        <input type="email" id="client-email" placeholder="correo@ejemplo.com" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 focus:border-gold text-sm text-white outline-none">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Notas especiales (opcional)</label>
-                        <input type="text" id="client-notes" placeholder="Ej. Fade medio con navaja, perfilado natural..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 focus:border-gold text-sm text-white outline-none">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-2">Método de pago preferido en sede</label>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="payment-methods">
-                            <button type="button" onclick="selectPayment('Efectivo')" data-pay="Efectivo" class="pay-btn py-2.5 px-3 rounded-xl border border-gold bg-gold/15 text-gold text-xs font-bold transition-all">Efectivo</button>
-                            <button type="button" onclick="selectPayment('Nequi')" data-pay="Nequi" class="pay-btn py-2.5 px-3 rounded-xl border border-white/10 bg-obsidian text-slate-300 text-xs font-semibold hover:border-white/30 transition-all">Nequi</button>
-                            <button type="button" onclick="selectPayment('Daviplata')" data-pay="Daviplata" class="pay-btn py-2.5 px-3 rounded-xl border border-white/10 bg-obsidian text-slate-300 text-xs font-semibold hover:border-white/30 transition-all">Daviplata</button>
-                            <button type="button" onclick="selectPayment('Tarjeta')" data-pay="Tarjeta" class="pay-btn py-2.5 px-3 rounded-xl border border-white/10 bg-obsidian text-slate-300 text-xs font-semibold hover:border-white/30 transition-all">Tarjeta</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PASO 4: TICKET DIGITAL DE CONFIRMACIÓN -->
-                <div id="booking-step-4" class="hidden space-y-5">
-                    <div class="text-center space-y-2">
-                        <div class="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto">
-                            <i data-lucide="check" class="w-7 h-7"></i>
-                        </div>
-                        <h4 class="text-xl font-extrabold text-white">¡Cita Confirmada!</h4>
-                        <p class="text-xs text-slate-400">Tu reserva ha sido guardada en "Mis Citas".</p>
-                    </div>
-
-                    <!-- Ticket Visual -->
-                    <div class="bg-obsidian border border-gold/30 rounded-2xl p-5 space-y-4 relative overflow-hidden">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <span class="text-[10px] uppercase tracking-widest text-gold font-bold">Proyecto Barbería</span>
-                                <p class="text-xs text-slate-400">Ticket Digital de Reserva</p>
-                            </div>
-                            <div class="px-3 py-1 rounded-lg bg-gold/15 border border-gold/30 text-gold font-mono font-bold text-sm" id="ticket-code">PB-0000</div>
-                        </div>
-
-                        <div class="h-[1px] ticket-divider my-2"></div>
-
-                        <div class="grid grid-cols-2 gap-y-3 text-xs">
-                            <div>
-                                <span class="text-slate-500 block">Cliente</span>
-                                <span id="ticket-client" class="text-white font-semibold"></span>
-                            </div>
-                            <div>
-                                <span class="text-slate-500 block">Barbero</span>
-                                <span id="ticket-barber" class="text-white font-semibold"></span>
-                            </div>
-                            <div>
-                                <span class="text-slate-500 block">Fecha</span>
-                                <span id="ticket-date" class="text-white font-semibold"></span>
-                            </div>
-                            <div>
-                                <span class="text-slate-500 block">Hora</span>
-                                <span id="ticket-time" class="text-gold font-bold"></span>
-                            </div>
-                            <div class="col-span-2">
-                                <span class="text-slate-500 block">Servicios</span>
-                                <span id="ticket-services" class="text-white font-medium"></span>
-                            </div>
-                            <div>
-                                <span class="text-slate-500 block">Pago en sede</span>
-                                <span id="ticket-payment" class="text-slate-300"></span>
-                            </div>
-                            <div>
-                                <span class="text-slate-500 block">Total</span>
-                                <span id="ticket-total" class="text-gold font-extrabold text-sm"></span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Botones de WhatsApp y Copiar -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <a id="ticket-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-all">
-                            <i data-lucide="message-circle" class="w-4 h-4"></i>
-                            Confirmar por WhatsApp
-                        </a>
-                        <button onclick="copyTicketSummary()" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-slateDark hover:bg-white/10 border border-white/10 text-white font-semibold text-sm transition-all">
-                            <i data-lucide="copy" class="w-4 h-4 text-gold"></i>
-                            Copiar resumen
-                        </button>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Footer del Modal (Botones Atrás / Siguiente) -->
-            <div id="booking-modal-footer" class="px-5 sm:px-6 py-4 border-t border-white/10 bg-obsidian/60 flex items-center justify-between gap-3">
-                <button id="modal-prev-btn" onclick="prevBookingStep()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-semibold text-sm transition-all hidden">
-                    Atrás
-                </button>
-                <div class="flex-1"></div>
-                <button id="modal-next-btn" onclick="nextBookingStep()" class="px-6 py-2.5 rounded-xl bg-gold hover:bg-gold-light text-obsidian font-bold text-sm transition-all flex items-center gap-2 shadow-gold-glow">
-                    <span id="modal-next-text">Siguiente</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                </button>
-            </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-charcoal border border-white/10 rounded-2xl p-6">
+        <div class="flex items-center gap-2.5 mb-4">
+          <i data-lucide="clock" class="w-5 h-5 text-gold"></i>
+          <h3 class="text-lg font-bold text-white">Horarios de Atención</h3>
         </div>
-    </div>
+        <ul class="space-y-3 text-sm">
+          <li class="flex justify-between py-2 border-b border-white/5">
+            <span class="text-gray-400">Lunes a Viernes</span>
+            <strong class="text-white">8:00 AM - 8:00 PM</strong>
+          </li>
+          <li class="flex justify-between py-2 border-b border-white/5">
+            <span class="text-gray-400">Sábados</span>
+            <strong class="text-white">8:00 AM - 8:00 PM</strong>
+          </li>
+          <li class="flex justify-between py-2">
+            <span class="text-gray-400">Domingos y Festivos</span>
+            <strong class="text-white">9:00 AM - 4:00 PM</strong>
+          </li>
+        </ul>
+      </div>
 
-    <!-- ========================================== -->
-    <!-- DRAWER DE "MIS CITAS" (GESTIÓN LOCAL)      -->
-    <!-- ========================================== -->
-    <div id="appointments-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/75 backdrop-blur-sm">
-        <div class="bg-charcoal border-l border-white/10 w-full max-w-md h-full flex flex-col shadow-2xl animate-fade-in">
-            <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between bg-obsidian/60">
-                <div>
-                    <h3 class="font-bold text-lg text-white flex items-center gap-2">
-                        <i data-lucide="calendar-check" class="w-5 h-5 text-gold"></i>
-                        Mis Citas
-                    </h3>
-                    <p class="text-xs text-slate-400">Gestiona, reprograma o cancela tus reservas.</p>
-                </div>
-                <button onclick="closeMyAppointmentsDrawer()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <div id="appointments-list" class="flex-1 overflow-y-auto p-5 space-y-4">
-                <!-- Generado dinámicamente por JS -->
-            </div>
+      <div class="bg-charcoal border border-white/10 rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-2.5 mb-4">
+            <i data-lucide="map-pin" class="w-5 h-5 text-gold"></i>
+            <h3 class="text-lg font-bold text-white">Ubicación y Contacto</h3>
+          </div>
+          <p class="text-sm text-gray-300">San Gil, Santander, Colombia · Zona Centro</p>
+          <p class="text-sm text-gray-400 mt-2">
+            <strong class="text-white">WhatsApp:</strong> +57 300 000 0000<br />
+            <strong class="text-white">Medios de pago:</strong> Efectivo, Nequi, Daviplata y Tarjeta.
+          </p>
         </div>
+
+        <div class="flex flex-wrap gap-3 mt-6">
+          <a
+            href="https://maps.google.com/?q=San+Gil+Santander+Colombia"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slatecard border border-white/10 hover:border-gold/50 text-sm font-semibold text-white transition"
+          >
+            <i data-lucide="navigation" class="w-4 h-4 text-gold"></i>
+            Cómo llegar
+          </a>
+          <button
+            id="btnDirectWhatsapp"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-bold text-sm transition"
+          >
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            WhatsApp Directo
+          </button>
+        </div>
+      </div>
     </div>
-
-    <!-- ========================================== -->
-    <!-- CONTENEDOR DE NOTIFICACIONES TOAST         -->
-    <!-- ========================================== -->
-    <div id="toast-container" class="fixed top-20 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
-
-    <!-- ========================================== -->
-    <!-- LÓGICA JAVASCRIPT COMPLETA                 -->
-    <!-- ========================================== -->
-    <script>
-        // ==========================================
-        // 1. DATOS DEL NEGOCIO (SERVICIOS, BARBEROS, GALERÍA, RESEÑAS)
-        // ==========================================
-        const CATEGORIES = [
-            "Todos",
-            "Cortes",
-            "Barba",
-            "Color y Ondulaciones",
-            "Limpieza Facial",
-            "Experiencias VIP"
-        ];
-
-        const SERVICES = [
-            {
-                id: "srv-1",
-                name: "Corte Sencillo",
-                category: "Cortes",
-                description: "Corte clásico o moderno (Fade, Taper, Crop) asesorado según tu tipo de rostro, lavado y peinado con productos premium.",
-                duration: 40,
-                price: 25000,
-                popular: true
-            },
-            {
-                id: "srv-2",
-                name: "Corte + Barba",
-                category: "Cortes",
-                description: "Nuestro combo insignia: corte de precisión + perfilado y rebaje de barba con navaja, espuma tibia y loción aftershave.",
-                duration: 50,
-                price: 35000,
-                popular: true
-            },
-            {
-                id: "srv-3",
-                name: "Corte Premium VIP",
-                category: "Experiencias VIP",
-                description: "Experiencia completa: corte + ritual de barba con toalla caliente + limpieza facial express + masaje capilar relajante + bebida de cortesía.",
-                duration: 105,
-                price: 70000,
-                popular: true
-            },
-            {
-                id: "srv-4",
-                name: "Perfilado y Ritual de Barba",
-                category: "Barba",
-                description: "Diseño y perfilado de barba con toalla caliente aromatizada, aceites esenciales hidratantes y terminación a navaja.",
-                duration: 30,
-                price: 20000,
-                popular: false
-            },
-            {
-                id: "srv-5",
-                name: "Limpieza Facial Profunda",
-                category: "Limpieza Facial",
-                description: "Exfoliación, vapor de ozono, extracción de impurezas, mascarilla purificante Black Mask e hidratación con ácido hialurónico.",
-                duration: 60,
-                price: 50000,
-                popular: false
-            },
-            {
-                id: "srv-6",
-                name: "Ondulaciones Semi Permanentes",
-                category: "Color y Ondulaciones",
-                description: "Texturización y ondas definidas de aspecto natural con productos profesionales que protegen la fibra capilar.",
-                duration: 90,
-                price: 220000,
-                popular: false
-            },
-            {
-                id: "srv-7",
-                name: "Diseño de Color / Platinado",
-                category: "Color y Ondulaciones",
-                description: "Decoloración cuidada, matización profesional (platinado, cenizo o fantasía) y tratamiento reconstructor post-color.",
-                duration: 240,
-                price: 200000,
-                popular: false
-            },
-            {
-                id: "srv-8",
-                name: "Barba + Mascarilla Black Mask",
-                category: "Barba",
-                description: "Perfilado completo de barba acompañado de mascarilla de carbón activado para eliminar puntos negros y refrescar la piel.",
-                duration: 45,
-                price: 38000,
-                popular: false
-            }
-        ];
-
-        const BARBERS = [
-            {
-                id: "any",
-                name: "Cualquier barbero disponible",
-                role: "Asignación rápida",
-                experience: "Equipo certificado",
-                rating: 5.0,
-                avatar: null
-            },
-            {
-                id: "barb-1",
-                name: "Mateo Rueda",
-                role: "Master Barber · Skin Fade & Visagismo",
-                experience: "7 años de experiencia",
-                rating: 5.0,
-                avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80"
-            },
-            {
-                id: "barb-2",
-                name: "Santiago Gómez",
-                role: "Especialista en Barba & Rituales VIP",
-                experience: "5 años de experiencia",
-                rating: 4.9,
-                avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80"
-            },
-            {
-                id: "barb-3",
-                name: "Andrés Villamizar",
-                role: "Colorimetría, Ondulaciones & Freestyle",
-                experience: "6 años de experiencia",
-                rating: 5.0,
-                avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=300&q=80"
-            }
-        ];
-
-        const GALLERY_ITEMS = [
-            { title: "Mid Skin Fade", category: "Cortes", img: "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80" },
-            { title: "Barba Esculpida VIP", category: "Barba", img: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=80" },
-            { title: "Taper Clásico", category: "Cortes", img: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80" },
-            { title: "Ritual Facial & Vapor", category: "Facial", img: "https://images.unsplash.com/photo-1512690459411-b9245aed614b?auto=format&fit=crop&w=600&q=80" },
-            { title: "Platinado Silver", category: "Color", img: "https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=600&q=80" },
-            { title: "Perfilado con Navaja", category: "Barba", img: "https://images.unsplash.com/photo-1532710093739-9470acff878f?auto=format&fit=crop&w=600&q=80" },
-            { title: "Textured Crop", category: "Cortes", img: "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=600&q=80" },
-            { title: "Diseño de Color", category: "Color", img: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=600&q=80" }
-        ];
-
-        const DEFAULT_REVIEWS = [
-            {
-                id: "rev-1",
-                author: "Julián Quintero",
-                rating: 5,
-                date: "Hace 2 días",
-                comment: "Excelente atención desde que llegas. El Corte Premium VIP vale cada peso, la toalla caliente y la limpieza facial te dejan renovado."
-            },
-            {
-                id: "rev-2",
-                author: "Sebastián Rojas",
-                rating: 5,
-                date: "Hace 1 semana",
-                comment: "Mateo es un crack con el skin fade. Puntuales con la reserva online y el ambiente de la barbería es de otro nivel."
-            },
-            {
-                id: "rev-3",
-                author: "Daniel Felipe Ortiz",
-                rating: 5,
-                date: "Hace 2 semanas",
-                comment: "Me hice el perfilado de barba con Santiago y quedó impecable. Muy fácil agendar y reprogramar desde la página."
-            }
-        ];
-
-        const TIME_SLOTS = {
-            "Mañana": ["08:00 AM", "08:45 AM", "09:30 AM", "10:15 AM", "11:00 AM", "11:45 AM"],
-            "Tarde": ["01:30 PM", "02:15 PM", "03:00 PM", "03:45 PM", "04:30 PM", "05:15 PM"],
-            "Noche": ["06:00 PM", "06:45 PM", "07:30 PM"]
-        };
-
-        // Horarios ocupados simulados para dar realismo
-        const BUSY_SLOTS = ["09:30 AM", "03:00 PM", "06:45 PM"];
-
-        // ==========================================
-        // 2. ESTADO DE LA APLICACIÓN
-        // ==========================================
-        let state = {
-            activeCategory: "Todos",
-            selectedServiceIds: [],
-            isFollowing: JSON.parse(localStorage.getItem('pb_following') || 'false'),
-            followersCount: parseInt(localStorage.getItem('pb_followers') || '482'),
-            appointments: JSON.parse(localStorage.getItem('pb_appointments') || '[]'),
-            reviews: JSON.parse(localStorage.getItem('pb_reviews') || JSON.stringify(DEFAULT_REVIEWS)),
-            newReviewRating: 5,
-            // Estado del flujo de reserva
-            bookingStep: 1,
-            selectedBarberId: "any",
-            selectedDate: null,
-            selectedTime: null,
-            selectedPayment: "Efectivo",
-            lastBookedTicket: null,
-            // Estado de reprogramación
-            reschedulingId: null
-        };
-
-        // ==========================================
-        // 3. UTILIDADES (FORMATO COP, DURACIÓN, TOAST, CLIPBOARD)
-        // ==========================================
-        function formatCOP(amount) {
-            return '$ ' + amount.toLocaleString('es-CO');
-        }
-
-        function formatDuration(minutes) {
-            if (minutes < 60) return `${minutes} min`;
-            const hrs = Math.floor(minutes / 60);
-            const mins = minutes % 60;
-            return mins > 0 ? `${hrs}h ${mins}min` : `${hrs} ${hrs === 1 ? 'hora' : 'horas'}`;
-        }
-
-        function showToast(message, type = 'success') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            const colors = type === 'success' 
-                ? 'bg-charcoal border-gold/50 text-white' 
-                : type === 'error' 
-                ? 'bg-red-950/95 border-red-500/50 text-red-100' 
-                : 'bg-charcoal border-white/20 text-slate-200';
-            const icon = type === 'success' ? 'check-circle-2' : type === 'error' ? 'alert-circle' : 'info';
-            const iconColor = type === 'success' ? 'text-gold' : type === 'error' ? 'text-red-400' : 'text-sky-400';
-
-            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border shadow-2xl text-sm font-medium animate-fade-in max-w-xs sm:max-w-sm ${colors}`;
-            toast.innerHTML = `<i data-lucide="${icon}" class="w-4 h-4 shrink-0 ${iconColor}"></i><span>${message}</span>`;
-            container.appendChild(toast);
-            lucide.createIcons();
-
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transform = 'translateY(-6px)';
-                toast.style.transition = 'all 0.3s ease';
-                setTimeout(() => toast.remove(), 300);
-            }, 3200);
-        }
-
-        function copyTextToClipboard(text, successMsg) {
-            try {
-                const textarea = document.createElement('textarea');
-                textarea.value = text;
-                textarea.style.position = 'fixed';
-                textarea.style.opacity = '0';
-                document.body.appendChild(textarea);
-                textarea.select();
-                document.execCommand('copy');
-                document.body.removeChild(textarea);
-                showToast(successMsg, 'success');
-            } catch (err) {
-                showToast('No se pudo copiar al portapapeles.', 'error');
-            }
-        }
-
-        // Generar próximos 14 días
-        function getUpcomingDays() {
-            const days = [];
-            const dayNames = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
-            const monthNames = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
-            const today = new Date();
-
-            for (let i = 0; i < 14; i++) {
-                const d = new Date(today);
-                d.setDate(today.getDate() + i);
-                days.push({
-                    iso: d.toISOString().split('T')[0],
-                    dayName: i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : dayNames[d.getDay()],
-                    dayNumber: d.getDate(),
-                    month: monthNames[d.getMonth()],
-                    fullLabel: `${dayNames[d.getDay()]} ${d.getDate()} ${monthNames[d.getMonth()]}`
-                });
-            }
-            return days;
-        }
-
-        // ==========================================
-        // 4. PERFIL DEL NEGOCIO (SEGUIR Y COMPARTIR)
-        // ==========================================
-        function updateFollowUI() {
-            const btn = document.getElementById('btn-follow');
-            const text = document.getElementById('follow-text');
-            const count = document.getElementById('follow-count');
-            const icon = document.getElementById('follow-icon');
-
-            count.textContent = state.followersCount;
-            if (state.isFollowing) {
-                btn.classList.remove('bg-gold', 'hover:bg-gold-light', 'text-obsidian');
-                btn.classList.add('bg-slateDark', 'hover:bg-white/10', 'text-white', 'border', 'border-gold/50');
-                text.textContent = 'Siguiendo';
-                icon.setAttribute('data-lucide', 'check');
-            } else {
-                btn.classList.add('bg-gold', 'hover:bg-gold-light', 'text-obsidian');
-                btn.classList.remove('bg-slateDark', 'hover:bg-white/10', 'text-white', 'border', 'border-gold/50');
-                text.textContent = 'Seguir';
-                icon.setAttribute('data-lucide', 'plus');
-            }
-            lucide.createIcons();
-        }
-
-        function toggleFollow() {
-            state.isFollowing = !state.isFollowing;
-            state.followersCount += state.isFollowing ? 1 : -1;
-            localStorage.setItem('pb_following', JSON.stringify(state.isFollowing));
-            localStorage.setItem('pb_followers', state.followersCount.toString());
-            updateFollowUI();
-            showToast(state.isFollowing ? 'Ahora sigues a Proyecto Barbería' : 'Dejaste de seguir a Proyecto Barbería', 'info');
-        }
-
-        function shareProfile() {
-            const url = window.location.href;
-            copyTextToClipboard(url, '¡Enlace de Proyecto Barbería copiado!');
-        }
-
-        // ==========================================
-        // 5. CATÁLOGO DE SERVICIOS Y CARRITO
-        // ==========================================
-        function renderCategoryPills() {
-            const container = document.getElementById('category-pills');
-            container.innerHTML = CATEGORIES.map(cat => {
-                const isActive = state.activeCategory === cat;
-                return `
-                    <button onclick="selectCategory('${cat}')" 
-                            class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
-                                isActive 
-                                ? 'bg-gold text-obsidian shadow-gold-glow' 
-                                : 'bg-charcoal text-slate-300 border border-white/10 hover:border-gold/40 hover:text-white'
-                            }">
-                        ${cat}
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function selectCategory(cat) {
-            state.activeCategory = cat;
-            renderCategoryPills();
-            renderServices();
-        }
-
-        function clearSearch() {
-            document.getElementById('service-search').value = '';
-            renderServices();
-        }
-
-        function resetFilters() {
-            state.activeCategory = 'Todos';
-            document.getElementById('service-search').value = '';
-            renderCategoryPills();
-            renderServices();
-        }
-
-        function renderServices() {
-            const query = document.getElementById('service-search').value.trim().toLowerCase();
-            const clearBtn = document.getElementById('clear-search-btn');
-            clearBtn.classList.toggle('hidden', query.length === 0);
-
-            const filtered = SERVICES.filter(s => {
-                const matchesCat = state.activeCategory === 'Todos' || s.category === state.activeCategory;
-                const matchesQuery = s.name.toLowerCase().includes(query) || 
-                                     s.description.toLowerCase().includes(query) || 
-                                     s.category.toLowerCase().includes(query);
-                return matchesCat && matchesQuery;
-            });
-
-            const listEl = document.getElementById('services-list');
-            const emptyEl = document.getElementById('services-empty');
-
-            if (filtered.length === 0) {
-                listEl.innerHTML = '';
-                emptyEl.classList.remove('hidden');
-                return;
-            }
-
-            emptyEl.classList.add('hidden');
-            listEl.innerHTML = filtered.map(srv => {
-                const isSelected = state.selectedServiceIds.includes(srv.id);
-                return `
-                    <div class="group bg-charcoal border ${isSelected ? 'border-gold/70 shadow-gold-glow' : 'border-white/10 hover:border-white/25'} rounded-2xl p-5 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div class="space-y-1.5 flex-1">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-gold-light transition-colors">${srv.name}</h3>
-                                ${srv.popular ? '<span class="px-2 py-0.5 rounded-md bg-gold/15 text-gold text-[10px] font-bold uppercase tracking-wider">Popular</span>' : ''}
-                            </div>
-                            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${srv.description}</p>
-                            <div class="flex items-center gap-4 pt-1 text-xs font-medium text-slate-300">
-                                <span class="flex items-center gap-1.5">
-                                    <i data-lucide="clock" class="w-3.5 h-3.5 text-gold"></i>
-                                    ${formatDuration(srv.duration)}
-                                </span>
-                                <span class="text-slate-600">•</span>
-                                <span class="text-slate-400">${srv.category}</span>
-                            </div>
-                        </div>
-
-                        <div class="flex sm:flex-col items-center sm:items-end justify-between gap-3 pt-3 sm:pt-0 border-t sm:border-t-0 border-white/5 shrink-0">
-                            <div class="text-lg sm:text-xl font-extrabold text-white">${formatCOP(srv.price)}</div>
-                            <button onclick="toggleService('${srv.id}')" 
-                                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all active:scale-95 flex items-center gap-1.5 ${
-                                        isSelected 
-                                        ? 'bg-gold text-obsidian' 
-                                        : 'bg-slateDark hover:bg-gold hover:text-obsidian text-white border border-white/10'
-                                    }">
-                                <i data-lucide="${isSelected ? 'check' : 'plus'}" class="w-4 h-4"></i>
-                                <span>${isSelected ? 'Seleccionado' : 'Agregar'}</span>
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-            lucide.createIcons();
-        }
-
-        function toggleService(serviceId) {
-            const idx = state.selectedServiceIds.indexOf(serviceId);
-            if (idx > -1) {
-                state.selectedServiceIds.splice(idx, 1);
-            } else {
-                state.selectedServiceIds.push(serviceId);
-            }
-            renderServices();
-            updateCartUI();
-        }
-
-        function getSelectedServices() {
-            return state.selectedServiceIds.map(id => SERVICES.find(s => s.id === id)).filter(Boolean);
-        }
-
-        function updateCartUI() {
-            const selected = getSelectedServices();
-            const totalPrice = selected.reduce((sum, s) => sum + s.price, 0);
-            const totalDuration = selected.reduce((sum, s) => sum + s.duration, 0);
-            const countText = `${selected.length} ${selected.length === 1 ? 'servicio' : 'servicios'}`;
-
-            // Desktop Panel
-            document.getElementById('desktop-cart-count').textContent = countText;
-            document.getElementById('desktop-cart-duration').textContent = formatDuration(totalDuration);
-            document.getElementById('desktop-cart-total').textContent = formatCOP(totalPrice);
-            document.getElementById('desktop-checkout-btn').disabled = selected.length === 0;
-
-            const desktopList = document.getElementById('desktop-cart-items');
-            if (selected.length === 0) {
-                desktopList.innerHTML = `
-                    <div class="text-center py-8 text-slate-400">
-                        <i data-lucide="scissors" class="w-8 h-8 mx-auto mb-2 opacity-40"></i>
-                        <p class="text-sm">Aún no has agregado servicios.</p>
-                        <p class="text-xs text-slate-500 mt-1">Haz clic en "+ Agregar" en el catálogo.</p>
-                    </div>
-                `;
-            } else {
-                desktopList.innerHTML = selected.map(s => `
-                    <div class="flex items-start justify-between gap-2 p-3 rounded-xl bg-obsidian/70 border border-white/5">
-                        <div class="min-w-0">
-                            <p class="text-xs font-bold text-white truncate">${s.name}</p>
-                            <p class="text-[11px] text-slate-400">${formatDuration(s.duration)} · ${formatCOP(s.price)}</p>
-                        </div>
-                        <button onclick="toggleService('${s.id}')" class="p-1 text-slate-500 hover:text-red-400 transition-colors" title="Quitar">
-                            <i data-lucide="x" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                `).join('');
-            }
-
-            // Mobile Bottom Bar
-            const mobileBar = document.getElementById('mobile-cart-bar');
-            document.getElementById('mobile-cart-count').textContent = countText;
-            document.getElementById('mobile-cart-duration').textContent = formatDuration(totalDuration);
-            document.getElementById('mobile-cart-total').textContent = formatCOP(totalPrice);
-
-            if (selected.length > 0) {
-                mobileBar.classList.remove('translate-y-full');
-            } else {
-                mobileBar.classList.add('translate-y-full');
-            }
-
-            lucide.createIcons();
-        }
-
-        // ==========================================
-        // 6. EQUIPO DE BARBEROS Y GALERÍA
-        // ==========================================
-        function renderBarbersSection() {
-            const container = document.getElementById('barbers-grid');
-            const team = BARBERS.filter(b => b.id !== 'any');
-
-            container.innerHTML = team.map(b => `
-                <div class="bg-charcoal border border-white/10 hover:border-gold/40 rounded-3xl p-6 transition-all flex flex-col justify-between gap-5">
-                    <div class="flex items-center gap-4">
-                        <img src="${b.avatar}" alt="${b.name}" 
-                             onerror="this.src='https://placehold.co/150x150/141820/D4AF37?text=${encodeURIComponent(b.name.charAt(0))}'"
-                             class="w-16 h-16 rounded-2xl object-cover border-2 border-gold/40">
-                        <div>
-                            <h3 class="font-bold text-white text-base">${b.name}</h3>
-                            <p class="text-xs text-gold font-medium">${b.role}</p>
-                            <div class="flex items-center gap-2 mt-1 text-xs text-slate-400">
-                                <span class="flex items-center gap-1 text-white font-semibold"><i data-lucide="star" class="w-3.5 h-3.5 text-gold fill-gold"></i>${b.rating}</span>
-                                <span>•</span>
-                                <span>${b.experience}</span>
-                            </div>
-                        </div>
-                    </div>
-                    <button onclick="bookWithBarber('${b.id}')" class="w-full py-2.5 rounded-xl bg-slateDark hover:bg-gold hover:text-obsidian text-white text-xs font-bold border border-white/10 transition-all">
-                        Agendar con ${b.name.split(' ')[0]}
-                    </button>
-                </div>
-            `).join('');
-            lucide.createIcons();
-        }
-
-        function bookWithBarber(barberId) {
-            state.selectedBarberId = barberId;
-            if (state.selectedServiceIds.length === 0) {
-                state.selectedServiceIds.push(SERVICES[0].id);
-                renderServices();
-                updateCartUI();
-                showToast('Agregamos "Corte Sencillo" para iniciar tu cita.', 'info');
-            }
-            openBookingModal();
-        }
-
-        function filterGallery(category) {
-            document.querySelectorAll('.gallery-pill').forEach(btn => {
-                const isMatch = btn.dataset.gfilter === category;
-                btn.className = isMatch 
-                    ? 'gallery-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-gold text-obsidian transition-all'
-                    : 'gallery-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-charcoal text-slate-300 border border-white/10 hover:border-gold/50 transition-all';
-            });
-
-            const items = category === 'Todos' ? GALLERY_ITEMS : GALLERY_ITEMS.filter(i => i.category === category);
-            const grid = document.getElementById('gallery-grid');
-            grid.innerHTML = items.map(item => `
-                <div class="group relative aspect-square rounded-2xl overflow-hidden bg-charcoal border border-white/10">
-                    <img src="${item.img}" alt="${item.title}" 
-                         onerror="this.src='https://placehold.co/500x500/141820/D4AF37?text=${encodeURIComponent(item.title)}'"
-                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
-                    <div class="absolute bottom-3 left-3 right-3">
-                        <span class="text-[10px] uppercase tracking-wider text-gold font-bold">${item.category}</span>
-                        <h4 class="text-sm font-bold text-white leading-tight">${item.title}</h4>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // ==========================================
-        // 7. RESEÑAS DE CLIENTES
-        // ==========================================
-        function setReviewRating(rating) {
-            state.newReviewRating = rating;
-            const stars = document.querySelectorAll('.review-star');
-            stars.forEach((btn, idx) => {
-                const icon = btn.querySelector('svg') || btn.querySelector('i');
-                if (idx < rating) {
-                    btn.classList.add('text-gold');
-                    btn.classList.remove('text-slate-600');
-                    if (icon) icon.classList.add('fill-gold');
-                } else {
-                    btn.classList.remove('text-gold');
-                    btn.classList.add('text-slate-600');
-                    if (icon) icon.classList.remove('fill-gold');
-                }
-            });
-        }
-
-        function renderReviews() {
-            const list = document.getElementById('reviews-list');
-            const totalCount = 125 + state.reviews.length;
-            document.getElementById('hero-rating-count').textContent = totalCount;
-            document.getElementById('reviews-total-count').textContent = totalCount;
-
-            list.innerHTML = state.reviews.map(r => {
-                const starsHtml = Array.from({ length: 5 }, (_, i) => 
-                    `<i data-lucide="star" class="w-3.5 h-3.5 ${i < r.rating ? 'text-gold fill-gold' : 'text-slate-600'}"></i>`
-                ).join('');
-                return `
-                    <div class="bg-charcoal border border-white/10 rounded-2xl p-5 space-y-2.5 animate-fade-in">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-3">
-                                <div class="w-9 h-9 rounded-full bg-gold/15 border border-gold/30 text-gold font-bold text-sm flex items-center justify-center">
-                                    ${r.author.charAt(0).toUpperCase()}
-                                </div>
-                                <div>
-                                    <h4 class="text-sm font-bold text-white">${r.author}</h4>
-                                    <span class="text-[11px] text-slate-400">${r.date}</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-0.5">${starsHtml}</div>
-                        </div>
-                        <p class="text-sm text-slate-300 leading-relaxed">${r.comment}</p>
-                    </div>
-                `;
-            }).join('');
-            lucide.createIcons();
-        }
-
-        function submitReview(e) {
-            e.preventDefault();
-            const author = document.getElementById('review-author').value.trim();
-            const comment = document.getElementById('review-comment').value.trim();
-            if (!author || !comment) return;
-
-            state.reviews.unshift({
-                id: 'rev-' + Date.now(),
-                author,
-                rating: state.newReviewRating,
-                date: 'Justo ahora',
-                comment
-            });
-            localStorage.setItem('pb_reviews', JSON.stringify(state.reviews));
-            document.getElementById('review-form').reset();
-            setReviewRating(5);
-            renderReviews();
-            showToast('¡Gracias por compartir tu reseña!', 'success');
-        }
-
-        // ==========================================
-        // 8. FLUJO DE RESERVA MULTI-PASO (MODAL)
-        // ==========================================
-        function openBookingModal() {
-            if (state.selectedServiceIds.length === 0) {
-                showToast('Selecciona al menos un servicio primero.', 'error');
-                return;
-            }
-            state.bookingStep = 1;
-            const days = getUpcomingDays();
-            if (!state.selectedDate) state.selectedDate = days[0].iso;
-            state.selectedTime = null;
-
-            renderModalBarbers();
-            renderModalDates();
-            renderModalTimes();
-            updateBookingModalUI();
-
-            const modal = document.getElementById('booking-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeBookingModal() {
-            const modal = document.getElementById('booking-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            document.body.style.overflow = '';
-        }
-
-        function renderModalBarbers() {
-            const container = document.getElementById('modal-barbers-list');
-            container.innerHTML = BARBERS.map(b => {
-                const isSelected = state.selectedBarberId === b.id;
-                return `
-                    <button type="button" onclick="selectBarber('${b.id}')" 
-                            class="text-left p-4 rounded-2xl border transition-all flex items-center gap-3.5 ${
-                                isSelected 
-                                ? 'bg-gold/10 border-gold shadow-gold-glow' 
-                                : 'bg-obsidian/70 border-white/10 hover:border-white/30'
-                            }">
-                        ${b.avatar 
-                            ? `<img src="${b.avatar}" alt="${b.name}" onerror="this.src='https://placehold.co/100x100/141820/D4AF37?text=B'" class="w-12 h-12 rounded-xl object-cover shrink-0">`
-                            : `<div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center shrink-0"><i data-lucide="users" class="w-5 h-5 text-gold"></i></div>`
-                        }
-                        <div class="min-w-0">
-                            <p class="text-sm font-bold text-white truncate">${b.name}</p>
-                            <p class="text-[11px] text-slate-400 truncate">${b.role}</p>
-                            <div class="flex items-center gap-1 text-[11px] text-gold font-semibold mt-0.5">
-                                <i data-lucide="star" class="w-3 h-3 fill-gold"></i> ${b.rating}
-                            </div>
-                        </div>
-                    </button>
-                `;
-            }).join('');
-            lucide.createIcons();
-        }
-
-        function selectBarber(id) {
-            state.selectedBarberId = id;
-            renderModalBarbers();
-        }
-
-        function renderModalDates() {
-            const days = getUpcomingDays();
-            const container = document.getElementById('modal-dates-list');
-            container.innerHTML = days.map(d => {
-                const isSelected = state.selectedDate === d.iso;
-                return `
-                    <button type="button" onclick="selectDate('${d.iso}')" 
-                            class="shrink-0 w-16 py-3 rounded-2xl border flex flex-col items-center justify-center transition-all ${
-                                isSelected 
-                                ? 'bg-gold text-obsidian border-gold font-bold shadow-gold-glow' 
-                                : 'bg-obsidian/70 text-slate-300 border-white/10 hover:border-gold/40'
-                            }">
-                        <span class="text-[10px] uppercase tracking-wider ${isSelected ? 'text-obsidian/80' : 'text-slate-400'}">${d.dayName}</span>
-                        <span class="text-lg font-extrabold leading-tight my-0.5">${d.dayNumber}</span>
-                        <span class="text-[10px] ${isSelected ? 'text-obsidian/80' : 'text-slate-500'}">${d.month}</span>
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function selectDate(iso) {
-            state.selectedDate = iso;
-            state.selectedTime = null;
-            renderModalDates();
-            renderModalTimes();
-        }
-
-        function renderModalTimes() {
-            const selected = getSelectedServices();
-            const totalDuration = selected.reduce((sum, s) => sum + s.duration, 0);
-            document.getElementById('step2-duration').textContent = formatDuration(totalDuration);
-
-            const container = document.getElementById('modal-times-container');
-            container.innerHTML = Object.entries(TIME_SLOTS).map(([period, slots]) => `
-                <div>
-                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">${period}</p>
-                    <div class="grid grid-cols-3 sm:grid-cols-4 gap-2">
-                        ${slots.map(time => {
-                            const isBusy = BUSY_SLOTS.includes(time);
-                            const isSelected = state.selectedTime === time;
-                            return `
-                                <button type="button" ${isBusy ? 'disabled' : `onclick="selectTime('${time}')"`} 
-                                        class="py-2.5 px-2 rounded-xl text-xs font-semibold border transition-all ${
-                                            isBusy 
-                                            ? 'bg-obsidian/30 border-white/5 text-slate-600 line-through cursor-not-allowed' 
-                                            : isSelected 
-                                            ? 'bg-gold text-obsidian border-gold font-bold shadow-gold-glow' 
-                                            : 'bg-obsidian/80 text-slate-200 border-white/10 hover:border-gold/50'
-                                        }">
-                                    ${time}
-                                </button>
-                            `;
-                        }).join('')}
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function selectTime(time) {
-            state.selectedTime = time;
-            renderModalTimes();
-        }
-
-        function selectPayment(method) {
-            state.selectedPayment = method;
-            document.querySelectorAll('.pay-btn').forEach(btn => {
-                const isMatch = btn.dataset.pay === method;
-                btn.className = isMatch 
-                    ? 'pay-btn py-2.5 px-3 rounded-xl border border-gold bg-gold/15 text-gold text-xs font-bold transition-all'
-                    : 'pay-btn py-2.5 px-3 rounded-xl border border-white/10 bg-obsidian text-slate-300 text-xs font-semibold hover:border-white/30 transition-all';
-            });
-        }
-
-        function updateBookingModalUI() {
-            const subtitles = {
-                1: 'Paso 1 de 4 · Elige tu barbero',
-                2: 'Paso 2 de 4 · Fecha y hora',
-                3: 'Paso 3 de 4 · Tus datos',
-                4: 'Paso 4 de 4 · Ticket digital confirmado'
-            };
-            document.getElementById('modal-step-subtitle').textContent = subtitles[state.bookingStep];
-
-            for (let i = 1; i <= 4; i++) {
-                document.getElementById(`booking-step-${i}`).classList.toggle('hidden', i !== state.bookingStep);
-                const bar = document.getElementById(`step-bar-${i}`);
-                bar.className = `h-1.5 rounded-full transition-all ${i <= state.bookingStep ? 'bg-gold' : 'bg-white/10'}`;
-            }
-
-            const prevBtn = document.getElementById('modal-prev-btn');
-            const nextBtn = document.getElementById('modal-next-btn');
-            const nextText = document.getElementById('modal-next-text');
-            const footer = document.getElementById('booking-modal-footer');
-
-            if (state.bookingStep === 4) {
-                footer.classList.add('hidden');
-            } else {
-                footer.classList.remove('hidden');
-                prevBtn.classList.toggle('hidden', state.bookingStep === 1);
-                nextText.textContent = state.bookingStep === 3 ? 'Confirmar Reserva' : 'Siguiente';
-            }
-
-            if (state.bookingStep === 3) {
-                const selected = getSelectedServices();
-                const total = selected.reduce((sum, s) => sum + s.price, 0);
-                const barber = BARBERS.find(b => b.id === state.selectedBarberId);
-                const dayObj = getUpcomingDays().find(d => d.iso === state.selectedDate);
-                document.getElementById('step3-summary-text').textContent = `${barber.name} · ${dayObj ? dayObj.fullLabel : state.selectedDate} · ${state.selectedTime}`;
-                document.getElementById('step3-summary-total').textContent = formatCOP(total);
-            }
-        }
-
-        function prevBookingStep() {
-            if (state.bookingStep > 1) {
-                state.bookingStep--;
-                updateBookingModalUI();
-            }
-        }
-
-        function nextBookingStep() {
-            if (state.bookingStep === 1) {
-                state.bookingStep = 2;
-                updateBookingModalUI();
-            } else if (state.bookingStep === 2) {
-                if (!state.selectedDate || !state.selectedTime) {
-                    showToast('Por favor selecciona una fecha y una hora.', 'error');
-                    return;
-                }
-                state.bookingStep = 3;
-                updateBookingModalUI();
-            } else if (state.bookingStep === 3) {
-                const name = document.getElementById('client-name').value.trim();
-                const phone = document.getElementById('client-phone').value.trim();
-                if (!name || !phone) {
-                    showToast('Ingresa tu nombre y teléfono para confirmar.', 'error');
-                    return;
-                }
-                finalizeBooking(name, phone);
-            }
-        }
-
-        function finalizeBooking(name, phone) {
-            const selected = getSelectedServices();
-            const total = selected.reduce((sum, s) => sum + s.price, 0);
-            const duration = selected.reduce((sum, s) => sum + s.duration, 0);
-            const barber = BARBERS.find(b => b.id === state.selectedBarberId);
-            const dayObj = getUpcomingDays().find(d => d.iso === state.selectedDate);
-            const code = 'PB-' + Math.floor(1000 + Math.random() * 9000);
-
-            const appointment = {
-                id: 'apt-' + Date.now(),
-                code,
-                clientName: name,
-                clientPhone: phone,
-                clientNotes: document.getElementById('client-notes').value.trim(),
-                barberName: barber.name,
-                dateIso: state.selectedDate,
-                dateLabel: dayObj ? dayObj.fullLabel : state.selectedDate,
-                time: state.selectedTime,
-                services: selected.map(s => s.name),
-                duration,
-                total,
-                payment: state.selectedPayment,
-                status: 'Confirmada'
-            };
-
-            state.appointments.unshift(appointment);
-            state.lastBookedTicket = appointment;
-            localStorage.setItem('pb_appointments', JSON.stringify(state.appointments));
-
-            // Llenar ticket digital
-            document.getElementById('ticket-code').textContent = appointment.code;
-            document.getElementById('ticket-client').textContent = appointment.clientName;
-            document.getElementById('ticket-barber').textContent = appointment.barberName;
-            document.getElementById('ticket-date').textContent = appointment.dateLabel;
-            document.getElementById('ticket-time').textContent = appointment.time;
-            document.getElementById('ticket-services').textContent = appointment.services.join(', ');
-            document.getElementById('ticket-payment').textContent = appointment.payment;
-            document.getElementById('ticket-total').textContent = formatCOP(appointment.total);
-
-            // Enlace WhatsApp formateado
-            const waText = `Hola *Proyecto Barbería*, confirmo mi reserva:%0A` +
-                           `🔖 Código: *${appointment.code}*%0A` +
-                           `👤 Cliente: ${appointment.clientName}%0A` +
-                           `💈 Barbero: ${appointment.barberName}%0A` +
-                           `📅 Fecha: ${appointment.dateLabel} a las ${appointment.time}%0A` +
-                           `✂️ Servicios: ${appointment.services.join(', ')}%0A` +
-                           `💰 Total: ${formatCOP(appointment.total)} (${appointment.payment})`;
-            document.getElementById('ticket-whatsapp-btn').href = `https://wa.me/573158402290?text=${waText}`;
-
-            // Limpiar carrito y avanzar al paso 4
-            state.selectedServiceIds = [];
-            renderServices();
-            updateCartUI();
-            updateAppointmentsBadge();
-
-            state.bookingStep = 4;
-            updateBookingModalUI();
-            showToast(`¡Reserva ${appointment.code} confirmada con éxito!`, 'success');
-        }
-
-        function copyTicketSummary() {
-            const t = state.lastBookedTicket;
-            if (!t) return;
-            const summary = `PROYECTO BARBERÍA - Ticket ${t.code}\nCliente: ${t.clientName}\nBarbero: ${t.barberName}\nFecha: ${t.dateLabel} - ${t.time}\nServicios: ${t.services.join(', ')}\nTotal: ${formatCOP(t.total)}`;
-            copyTextToClipboard(summary, 'Resumen de la cita copiado.');
-        }
-
-        // ==========================================
-        // 9. GESTIÓN DE "MIS CITAS" (DRAWER + REPROGRAMAR/CANCELAR)
-        // ==========================================
-        function updateAppointmentsBadge() {
-            const activeCount = state.appointments.filter(a => a.status === 'Confirmada').length;
-            const badge = document.getElementById('nav-appointments-badge');
-            badge.textContent = activeCount;
-            badge.classList.toggle('hidden', activeCount === 0);
-        }
-
-        function openMyAppointmentsDrawer() {
-            state.reschedulingId = null;
-            renderAppointmentsList();
-            const drawer = document.getElementById('appointments-drawer');
-            drawer.classList.remove('hidden');
-            drawer.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeMyAppointmentsDrawer() {
-            const drawer = document.getElementById('appointments-drawer');
-            drawer.classList.add('hidden');
-            drawer.classList.remove('flex');
-            document.body.style.overflow = '';
-        }
-
-        function renderAppointmentsList() {
-            const container = document.getElementById('appointments-list');
-            if (state.appointments.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-16 px-4">
-                        <div class="w-14 h-14 rounded-2xl bg-obsidian border border-white/10 flex items-center justify-center mx-auto mb-4">
-                            <i data-lucide="calendar-x" class="w-7 h-7 text-slate-500"></i>
-                        </div>
-                        <h4 class="text-white font-bold">No tienes citas agendadas</h4>
-                        <p class="text-xs text-slate-400 mt-1">Selecciona tus servicios en el catálogo y reserva en menos de 1 minuto.</p>
-                    </div>
-                `;
-                lucide.createIcons();
-                return;
-            }
-
-            const days = getUpcomingDays();
-
-            container.innerHTML = state.appointments.map(apt => {
-                const isCancelled = apt.status === 'Cancelada';
-                const isRescheduling = state.reschedulingId === apt.id;
-
-                return `
-                    <div class="bg-obsidian border ${isCancelled ? 'border-white/5 opacity-60' : 'border-white/15'} rounded-2xl p-4 space-y-3">
-                        <div class="flex items-center justify-between">
-                            <span class="font-mono text-xs font-bold text-gold bg-gold/10 px-2.5 py-1 rounded-lg">${apt.code}</span>
-                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${isCancelled ? 'bg-red-500/15 text-red-400' : 'bg-emerald-500/15 text-emerald-400'}">
-                                ${apt.status}
-                            </span>
-                        </div>
-
-                        <div class="space-y-1 text-xs">
-                            <p class="text-white font-bold text-sm">${apt.services.join(', ')}</p>
-                            <p class="text-slate-400 flex items-center gap-1.5"><i data-lucide="user" class="w-3.5 h-3.5 text-gold"></i> ${apt.barberName}</p>
-                            <p class="text-slate-300 flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5 text-gold"></i> ${apt.dateLabel} · <strong class="text-gold">${apt.time}</strong></p>
-                            <p class="text-slate-400 pt-1">Total: <strong class="text-white">${formatCOP(apt.total)}</strong> (${apt.payment})</p>
-                        </div>
-
-                        ${isRescheduling ? `
-                            <div class="pt-3 border-t border-white/10 space-y-3 animate-fade-in">
-                                <p class="text-xs font-bold text-gold">Selecciona nueva fecha y hora:</p>
-                                <select id="resched-date-${apt.id}" class="w-full px-3 py-2 rounded-xl bg-charcoal border border-white/15 text-xs text-white outline-none">
-                                    ${days.map(d => `<option value="${d.iso}|${d.fullLabel}" ${d.iso === apt.dateIso ? 'selected' : ''}>${d.fullLabel}</option>`).join('')}
-                                </select>
-                                <select id="resched-time-${apt.id}" class="w-full px-3 py-2 rounded-xl bg-charcoal border border-white/15 text-xs text-white outline-none">
-                                    ${Object.values(TIME_SLOTS).flat().filter(t => !BUSY_SLOTS.includes(t)).map(t => `<option value="${t}" ${t === apt.time ? 'selected' : ''}>${t}</option>`).join('')}
-                                </select>
-                                <div class="flex gap-2">
-                                    <button onclick="saveReschedule('${apt.id}')" class="flex-1 py-2 rounded-xl bg-gold text-obsidian font-bold text-xs">Guardar cambio</button>
-                                    <button onclick="toggleReschedule(null)" class="px-3 py-2 rounded-xl bg-white/10 text-slate-300 text-xs">Cancelar</button>
-                                </div>
-                            </div>
-                        ` : !isCancelled ? `
-                            <div class="pt-3 border-t border-white/10 flex items-center gap-2">
-                                <button onclick="toggleReschedule('${apt.id}')" class="flex-1 py-2 rounded-xl bg-slateDark hover:bg-white/10 border border-white/10 text-white text-xs font-semibold transition-all">
-                                    Reprogramar
-                                </button>
-                                <button onclick="cancelAppointment('${apt.id}')" class="px-3.5 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-semibold transition-all">
-                                    Cancelar
-                                </button>
-                            </div>
-                        ` : ''}
-                    </div>
-                `;
-            }).join('');
-            lucide.createIcons();
-        }
-
-        function toggleReschedule(id) {
-            state.reschedulingId = id;
-            renderAppointmentsList();
-        }
-
-        function saveReschedule(id) {
-            const dateVal = document.getElementById(`resched-date-${id}`).value.split('|');
-            const timeVal = document.getElementById(`resched-time-${id}`).value;
-            const apt = state.appointments.find(a => a.id === id);
-            if (apt) {
-                apt.dateIso = dateVal[0];
-                apt.dateLabel = dateVal[1];
-                apt.time = timeVal;
-                localStorage.setItem('pb_appointments', JSON.stringify(state.appointments));
-                state.reschedulingId = null;
-                renderAppointmentsList();
-                showToast(`Cita ${apt.code} reprogramada para ${apt.dateLabel} a las ${apt.time}.`, 'success');
-            }
-        }
-
-        function cancelAppointment(id) {
-            const apt = state.appointments.find(a => a.id === id);
-            if (apt) {
-                apt.status = 'Cancelada';
-                localStorage.setItem('pb_appointments', JSON.stringify(state.appointments));
-                updateAppointmentsBadge();
-                renderAppointmentsList();
-                showToast(`Cita ${apt.code} cancelada.`, 'info');
-            }
-        }
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 py-8 text-center text-xs text-gray-500">
+    <p>© 2026 <strong class="text-gold">PROYECTO BARBERÍA</strong> · Luxury Grooming. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- BARRA INFERIOR MÓVIL -->
+  <div id="mobileCartBar" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-charcoal/95 backdrop-blur-md border-t border-gold/40 px-4 py-3 hidden items-center justify-between">
+    <div>
+      <span id="mobileCartCount" class="block text-xs text-gray-400">0 servicios</span>
+      <strong id="mobileCartTotal" class="text-lg font-bold text-gold-light">$ 0</strong>
+    </div>
+    <button
+      id="btnMobileBooking"
+      type="button"
+      class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold to-gold-light text-obsidian font-bold text-sm"
+    >
+      Continuar →
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MODAL DE RESERVA EN 4 PASOS
+       ========================================================= -->
+  <div id="bookingModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="w-full max-w-2xl max-h-[92vh] bg-charcoal border border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <!-- Header modal -->
+      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-white">Agendar tu Cita</h2>
+          <p id="rescheduleBanner" class="text-xs text-gold-light hidden mt-0.5">
+            🔄 Estás reprogramando una cita existente.
+          </p>
+        </div>
+        <button id="btnCloseBooking" type="button" class="w-8 h-8 rounded-full bg-slatecard border border-white/10 flex items-center justify-center text-gray-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Stepper -->
+      <div class="grid grid-cols-4 bg-obsidian/70 border-b border-white/10 text-xs">
+        <div class="step-item active py-3 text-center flex items-center justify-center gap-1.5" data-step="1">
+          <span class="step-num">1</span><span class="hidden sm:inline">Barbero</span>
+        </div>
+        <div class="step-item py-3 text-center flex items-center justify-center gap-1.5" data-step="2">
+          <span class="step-num">2</span><span class="hidden sm:inline">Fecha y Hora</span>
+        </div>
+        <div class="step-item py-3 text-center flex items-center justify-center gap-1.5" data-step="3">
+          <span class="step-num">3</span><span class="hidden sm:inline">Tus Datos</span>
+        </div>
+        <div class="step-item py-3 text-center flex items-center justify-center gap-1.5" data-step="4">
+          <span class="step-num">4</span><span class="hidden sm:inline">Ticket</span>
+        </div>
+      </div>
+
+      <!-- Body modal -->
+      <div class="p-6 overflow-y-auto flex-1 custom-scroll">
+        <!-- Paso 1 -->
+        <div id="step-1" class="step-pane active">
+          <h3 class="text-base font-bold text-white mb-4">Elige tu barbero de preferencia</h3>
+          <div id="barberSelector" class="grid grid-cols-2 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Paso 2 -->
+        <div id="step-2" class="step-pane hidden">
+          <h3 class="text-base font-bold text-white mb-3">Selecciona el día</h3>
+          <div id="dateSelector" class="flex gap-2.5 overflow-x-auto pb-2 custom-scroll"></div>
+
+          <h3 class="text-base font-bold text-white mt-5 mb-3">Horarios disponibles</h3>
+          <div id="timeSlotsContainer" class="space-y-4"></div>
+        </div>
+
+        <!-- Paso 3 -->
+        <div id="step-3" class="step-pane hidden">
+          <h3 class="text-base font-bold text-white mb-4">Completa tus datos</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="clientName" class="block text-xs font-semibold text-gray-400 mb-1">Nombre completo *</label>
+              <input id="clientName" type="text" placeholder="Ej: David Martínez" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white focus:outline-none focus:border-gold/70" />
+            </div>
+            <div>
+              <label for="clientPhone" class="block text-xs font-semibold text-gray-400 mb-1">WhatsApp / Celular *</label>
+              <input id="clientPhone" type="tel" placeholder="Ej: 310 123 4567" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white focus:outline-none focus:border-gold/70" />
+            </div>
+            <div>
+              <label for="clientEmail" class="block text-xs font-semibold text-gray-400 mb-1">Correo (opcional)</label>
+              <input id="clientEmail" type="email" placeholder="tu@correo.com" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white focus:outline-none focus:border-gold/70" />
+            </div>
+            <div>
+              <label for="paymentMethod" class="block text-xs font-semibold text-gray-400 mb-1">Pago en barbería</label>
+              <select id="paymentMethod" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white focus:outline-none focus:border-gold/70">
+                <option value="Efectivo">💵 Efectivo</option>
+                <option value="Nequi">📱 Nequi</option>
+                <option value="Daviplata">📱 Daviplata</option>
+                <option value="Tarjeta">💳 Tarjeta Débito / Crédito</option>
+              </select>
+            </div>
+          </div>
+          <div class="mt-4">
+            <label for="clientNotes" class="block text-xs font-semibold text-gray-400 mb-1">Notas adicionales (opcional)</label>
+            <textarea id="clientNotes" rows="2" placeholder="Ej: Degradado medio con navaja..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white focus:outline-none focus:border-gold/70"></textarea>
+          </div>
+
+          <div id="step3Summary" class="mt-4 p-4 rounded-xl bg-obsidian border border-white/10 text-sm text-gray-300"></div>
+        </div>
+
+        <!-- Paso 4 -->
+        <div id="step-4" class="step-pane hidden">
+          <div class="p-6 rounded-2xl bg-obsidian border border-dashed border-gold/60 text-center">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold mb-3">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i> RESERVA CONFIRMADA
+            </span>
+            <h3 id="ticketCode" class="font-serif text-2xl font-bold text-gold-light">PB-2026-0000</h3>
+            <p class="text-xs text-gray-400 mt-1">Presenta este código al llegar a Proyecto Barbería</p>
+
+            <div id="ticketDetails" class="mt-5 pt-5 border-t border-white/10 text-left space-y-2.5 text-sm"></div>
+
+            <div class="mt-6 space-y-2.5">
+              <button id="btnSendWhatsapp" type="button" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-bold text-sm flex items-center justify-center gap-2 transition">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                Confirmar por WhatsApp
+              </button>
+              <button id="btnFinishBooking" type="button" class="w-full py-2.5 rounded-xl bg-slatecard border border-white/10 text-sm font-semibold text-gray-200 hover:border-gold/50 transition">
+                Volver a la página
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer modal -->
+      <div id="modalFooter" class="px-6 py-4 border-t border-white/10 flex items-center justify-between">
+        <button id="btnPrevStep" type="button" class="px-4 py-2 rounded-xl bg-slatecard border border-white/10 text-sm font-semibold text-gray-300 hover:text-white">
+          ← Anterior
+        </button>
+        <button id="btnNextStep" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold to-gold-light text-obsidian font-bold text-sm hover:brightness-110 transition">
+          Siguiente →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DRAWER LATERAL: MIS CITAS
+       ========================================================= -->
+  <div id="appointmentsDrawer" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden justify-end">
+    <div class="w-full max-w-md h-full bg-charcoal border-l border-white/10 flex flex-col">
+      <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="calendar-check" class="w-5 h-5 text-gold"></i>
+          <h2 class="text-lg font-bold text-white">Mis Citas Guardadas</h2>
+        </div>
+        <button id="btnCloseDrawer" type="button" class="w-8 h-8 rounded-full bg-slatecard border border-white/10 flex items-center justify-center text-gray-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="appointmentsList" class="p-6 overflow-y-auto flex-1 space-y-4 custom-scroll"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-slatecard border border-gold/60 text-sm font-medium text-white shadow-2xl"></div>
+
+  <!-- Lógica de la aplicación -->
+  <script src="app.js"></script>
+</body>
+</html>

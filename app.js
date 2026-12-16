@@ -1,3 +1,9 @@
+/* =========================================================
+   PROYECTO BARBERÍA - LÓGICA COMPLETA DE RESERVAS
+   ========================================================= */
+
+// Cambia este número por el WhatsApp real de la barbería (sin + ni espacios)
+const BARBERSHOP_WHATSAPP = "573000000000";
 
 const SERVICES = [
   {
@@ -6,6 +12,7 @@ const SERVICES = [
     category: "Cortes",
     duration: 40,
     price: 25000,
+    badge: "Popular",
     description: "Corte clásico o degradado (fade) con asesoría personalizada y peinado final."
   },
   {
@@ -14,6 +21,7 @@ const SERVICES = [
     category: "Cortes",
     duration: 50,
     price: 35000,
+    badge: "Más vendido",
     description: "Corte personalizado más perfilado, rebaje y delineado de barba con navaja."
   },
   {
@@ -22,6 +30,7 @@ const SERVICES = [
     category: "Combos VIP",
     duration: 120,
     price: 70000,
+    badge: "Experiencia VIP",
     description: "Asesoría personalizada, corte, limpieza facial, bebida de cortesía y masaje relajante."
   },
   {
@@ -30,6 +39,7 @@ const SERVICES = [
     category: "Barba",
     duration: 30,
     price: 20000,
+    badge: "",
     description: "Afeitado tradicional con vapor, toalla caliente, aceites esenciales y bálsamo hidratante."
   },
   {
@@ -38,6 +48,7 @@ const SERVICES = [
     category: "Limpieza Facial",
     duration: 60,
     price: 50000,
+    badge: "",
     description: "Exfoliación, mascarilla negra purificante, vaporización e hidratación facial."
   },
   {
@@ -46,6 +57,7 @@ const SERVICES = [
     category: "Color y Estilo",
     duration: 60,
     price: 220000,
+    badge: "Tendencia",
     description: "Texturizado y ondas semi permanentes de larga duración con productos profesionales."
   },
   {
@@ -54,24 +66,77 @@ const SERVICES = [
     category: "Color y Estilo",
     duration: 300,
     price: 200000,
+    badge: "",
     description: "Decoloración cuidada, mechas, platinado o color fantasía con protección capilar."
   }
 ];
 
 const BARBERS = [
-  { id: "any", name: "Cualquier Barbero", role: "Primera disponibilidad", rating: "5.0", initials: "★" },
-  { id: "andres", name: "Andrés Silva", role: "Master Fade & Diseños", rating: "5.0", initials: "AS" },
-  { id: "mateo", name: "Mateo Rojas", role: "Barba & Ritual Clásico", rating: "4.9", initials: "MR" },
-  { id: "santiago", name: "Santiago Peña", role: "Colorimetría & Ondulaciones", rating: "5.0", initials: "SP" }
+  {
+    id: "any",
+    name: "Cualquier Barbero",
+    role: "Primera disponibilidad",
+    rating: "5.0",
+    experience: "Equipo certificado",
+    initials: "★"
+  },
+  {
+    id: "andres",
+    name: "Andrés Silva",
+    role: "Master Fade & Diseños",
+    rating: "5.0",
+    experience: "7 años de experiencia",
+    initials: "AS"
+  },
+  {
+    id: "mateo",
+    name: "Mateo Rojas",
+    role: "Barba & Ritual Clásico",
+    rating: "4.9",
+    experience: "5 años de experiencia",
+    initials: "MR"
+  },
+  {
+    id: "santiago",
+    name: "Santiago Peña",
+    role: "Colorimetría & Ondulaciones",
+    rating: "5.0",
+    experience: "6 años de experiencia",
+    initials: "SP"
+  }
 ];
 
 const GALLERY = [
-  { title: "Mid Fade Texturizado", category: "Cortes", icon: "✂️" },
-  { title: "Barba Perfilada con Navaja", category: "Barba", icon: "🪒" },
-  { title: "Platinado Profesional", category: "Color", icon: "🎨" },
-  { title: "Limpieza Facial Black Mask", category: "Facial", icon: "✨" },
-  { title: "Low Taper + Diseño", category: "Cortes", icon: "💈" },
-  { title: "Ondulaciones Naturales", category: "Color", icon: "🌊" }
+  {
+    title: "Mid Fade Texturizado",
+    category: "Cortes",
+    img: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    title: "Ritual de Barba con Navaja",
+    category: "Barba",
+    img: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    title: "Low Taper & Perfilado",
+    category: "Cortes",
+    img: "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    title: "Limpieza Facial Black Mask",
+    category: "Facial",
+    img: "https://images.unsplash.com/photo-1512690459411-b9245aed614b?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    title: "Estilo Clásico Ejecutivo",
+    category: "Cortes",
+    img: "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    title: "Diseño de Barba Premium",
+    category: "Barba",
+    img: "https://images.unsplash.com/photo-1532710093739-9470acff878f?auto=format&fit=crop&w=800&q=80"
+  }
 ];
 
 const DEFAULT_REVIEWS = [
@@ -102,7 +167,7 @@ const TIME_SLOTS = {
 };
 
 // =========================================================
-// ESTADO DE LA APLICACIÓN
+// ESTADO GLOBAL
 // =========================================================
 const state = {
   selectedServices: [],
@@ -116,7 +181,7 @@ const state = {
   rescheduleId: null,
   lastConfirmedBooking: null,
   following: localStorage.getItem("pb_following") === "true",
-  followers: Number(localStorage.getItem("pb_followers")) || 35,
+  followers: Number(localStorage.getItem("pb_followers")) || 482,
   appointments: JSON.parse(localStorage.getItem("pb_appointments") || "[]"),
   reviews: JSON.parse(localStorage.getItem("pb_reviews") || "null") || DEFAULT_REVIEWS
 };
@@ -133,6 +198,12 @@ function formatDuration(minutes) {
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;
   return m > 0 ? `${h} h ${m} min` : `${h} ${h === 1 ? "hora" : "horas"}`;
+}
+
+function refreshIcons() {
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
 }
 
 function showToast(message) {
@@ -176,18 +247,27 @@ function getNext14Days() {
 function renderCategoryChips() {
   const container = document.getElementById("categoryChips");
   const categories = ["Todos", ...new Set(SERVICES.map((s) => s.category))];
+
   container.innerHTML = categories
-    .map(
-      (cat) => `
-      <button
-        type="button"
-        class="chip ${state.activeCategory === cat ? "active" : ""}"
-        data-cat="${cat}"
-      >${cat}</button>`
-    )
+    .map((cat) => {
+      const active = state.activeCategory === cat;
+      return `
+        <button
+          type="button"
+          data-cat="${cat}"
+          class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${
+            active
+              ? "bg-gold border-gold text-obsidian"
+              : "bg-charcoal border-white/10 text-gray-300 hover:border-gold/50 hover:text-white"
+          }"
+        >
+          ${cat}
+        </button>
+      `;
+    })
     .join("");
 
-  container.querySelectorAll(".chip").forEach((btn) => {
+  container.querySelectorAll("[data-cat]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.activeCategory = btn.dataset.cat;
       renderCategoryChips();
@@ -210,27 +290,50 @@ function renderServices() {
   });
 
   if (filtered.length === 0) {
-    container.innerHTML = `<div class="card empty-state">No encontramos servicios que coincidan con tu búsqueda.</div>`;
+    container.innerHTML = `
+      <div class="bg-charcoal border border-white/10 rounded-2xl p-8 text-center text-gray-400 text-sm">
+        No encontramos servicios que coincidan con tu búsqueda.
+      </div>
+    `;
     return;
   }
 
   container.innerHTML = filtered
-    .map((service) => {
-      const isSelected = state.selectedServices.some((item) => item.id === service.id);
+    .map((s) => {
+      const isSelected = state.selectedServices.some((item) => item.id === s.id);
       return `
-        <article class="service-card ${isSelected ? "selected" : ""}">
-          <div class="service-info">
-            <span class="service-tag">${service.category}</span>
-            <h3>${service.name}</h3>
-            <p class="service-desc">${service.description}</p>
-            <div class="service-meta">⏱️ ${formatDuration(service.duration)}</div>
+        <article class="bg-charcoal border rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition ${
+          isSelected
+            ? "border-gold bg-gradient-to-r from-gold/10 to-charcoal"
+            : "border-white/10 hover:border-gold/40"
+        }">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold">${s.category}</span>
+              ${
+                s.badge
+                  ? `<span class="px-2 py-0.5 rounded-full bg-gold/15 text-gold-light text-[10px] font-semibold">${s.badge}</span>`
+                  : ""
+              }
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white">${s.name}</h3>
+            <p class="text-sm text-gray-400">${s.description}</p>
+            <div class="inline-flex items-center gap-1.5 text-xs text-gray-400 pt-1">
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-gold"></i>
+              <span>${formatDuration(s.duration)}</span>
+            </div>
           </div>
-          <div class="service-action">
-            <span class="service-price">${formatCOP(service.price)}</span>
+
+          <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+            <span class="text-lg font-bold text-gold-light">${formatCOP(s.price)}</span>
             <button
               type="button"
-              class="btn btn-sm ${isSelected ? "btn-outline" : "btn-gold"}"
-              data-toggle-service="${service.id}"
+              data-toggle-service="${s.id}"
+              class="px-4 py-2 rounded-xl text-xs font-bold transition ${
+                isSelected
+                  ? "bg-slatecard border border-gold text-gold-light"
+                  : "bg-gradient-to-r from-gold to-gold-light text-obsidian hover:brightness-110"
+              }"
             >
               ${isSelected ? "✓ Agregado" : "+ Agregar"}
             </button>
@@ -243,6 +346,8 @@ function renderServices() {
   container.querySelectorAll("[data-toggle-service]").forEach((btn) => {
     btn.addEventListener("click", () => toggleService(btn.dataset.toggleService));
   });
+
+  refreshIcons();
 }
 
 function toggleService(serviceId) {
@@ -259,6 +364,7 @@ function toggleService(serviceId) {
 
 function renderSummary() {
   const itemsEl = document.getElementById("summaryItems");
+  const countBadge = document.getElementById("summaryCountBadge");
   const durationEl = document.getElementById("summaryDuration");
   const priceEl = document.getElementById("summaryPrice");
   const startBtn = document.getElementById("btnStartBooking");
@@ -267,25 +373,38 @@ function renderSummary() {
   const mobileCount = document.getElementById("mobileCartCount");
   const mobileTotal = document.getElementById("mobileCartTotal");
 
+  const count = state.selectedServices.length;
   const totalDuration = state.selectedServices.reduce((acc, s) => acc + s.duration, 0);
   const totalPrice = state.selectedServices.reduce((acc, s) => acc + s.price, 0);
 
-  if (state.selectedServices.length === 0) {
-    itemsEl.innerHTML = `<p class="empty-state">Aún no has seleccionado ningún servicio.</p>`;
+  countBadge.textContent = `${count} ${count === 1 ? "servicio" : "servicios"}`;
+  durationEl.textContent = formatDuration(totalDuration);
+  priceEl.textContent = formatCOP(totalPrice);
+  mobileCount.textContent = `${count} ${count === 1 ? "servicio" : "servicios"}`;
+  mobileTotal.textContent = formatCOP(totalPrice);
+
+  if (count === 0) {
+    itemsEl.innerHTML = `
+      <div class="text-center py-6">
+        <p class="text-sm text-gray-400 font-medium">Aún no has agregado servicios.</p>
+        <p class="text-xs text-gray-500 mt-1">Haz clic en "+ Agregar" en el catálogo.</p>
+      </div>
+    `;
     startBtn.disabled = true;
     mobileBar.classList.add("hidden");
+    mobileBar.classList.remove("flex");
   } else {
     itemsEl.innerHTML = state.selectedServices
       .map(
         (s) => `
-        <div class="summary-item">
+        <div class="flex items-center justify-between gap-3 bg-obsidian/70 border border-white/5 rounded-xl p-3">
           <div>
-            <strong>${s.name}</strong>
-            <small>${formatDuration(s.duration)}</small>
+            <p class="text-sm font-semibold text-white">${s.name}</p>
+            <p class="text-xs text-gray-400">${formatDuration(s.duration)}</p>
           </div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <span>${formatCOP(s.price)}</span>
-            <button class="remove-mini" type="button" data-remove-id="${s.id}" title="Quitar">✕</button>
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-bold text-gold-light">${formatCOP(s.price)}</span>
+            <button type="button" data-remove-id="${s.id}" class="text-gray-500 hover:text-red-400 transition" title="Quitar">✕</button>
           </div>
         </div>
       `
@@ -298,14 +417,8 @@ function renderSummary() {
 
     startBtn.disabled = false;
     mobileBar.classList.remove("hidden");
+    mobileBar.classList.add("flex");
   }
-
-  durationEl.textContent = formatDuration(totalDuration);
-  priceEl.textContent = formatCOP(totalPrice);
-  mobileCount.textContent = `${state.selectedServices.length} ${
-    state.selectedServices.length === 1 ? "servicio" : "servicios"
-  }`;
-  mobileTotal.textContent = formatCOP(totalPrice);
 }
 
 // =========================================================
@@ -316,11 +429,16 @@ function renderTeam() {
   grid.innerHTML = BARBERS.filter((b) => b.id !== "any")
     .map(
       (b) => `
-      <div class="card team-card">
-        <div class="barber-avatar">${b.initials}</div>
-        <h3>${b.name}</h3>
-        <p class="muted" style="margin: 4px 0 8px;">${b.role}</p>
-        <span class="verified-badge">★ ${b.rating}</span>
+      <div class="bg-charcoal border border-white/10 rounded-2xl p-6 text-center hover:border-gold/40 transition">
+        <div class="w-16 h-16 mx-auto rounded-full bg-gold/15 border-2 border-gold flex items-center justify-center font-serif text-xl font-bold text-gold-light mb-4">
+          ${b.initials}
+        </div>
+        <h3 class="text-lg font-bold text-white">${b.name}</h3>
+        <p class="text-sm text-gold mt-0.5">${b.role}</p>
+        <p class="text-xs text-gray-400 mt-1">${b.experience}</p>
+        <div class="inline-flex items-center gap-1 mt-3 px-3 py-1 rounded-full bg-obsidian border border-white/10 text-xs font-semibold text-gold-light">
+          ★ ${b.rating}
+        </div>
       </div>
     `
     )
@@ -333,12 +451,22 @@ function renderGallery() {
   const cats = ["Todos", ...new Set(GALLERY.map((g) => g.category))];
 
   filtersEl.innerHTML = cats
-    .map(
-      (c) => `
-      <button type="button" class="chip ${state.galleryCategory === c ? "active" : ""}" data-gcat="${c}">
-        ${c}
-      </button>`
-    )
+    .map((c) => {
+      const active = state.galleryCategory === c;
+      return `
+        <button
+          type="button"
+          data-gcat="${c}"
+          class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${
+            active
+              ? "bg-gold border-gold text-obsidian"
+              : "bg-charcoal border-white/10 text-gray-300 hover:border-gold/50"
+          }"
+        >
+          ${c}
+        </button>
+      `;
+    })
     .join("");
 
   filtersEl.querySelectorAll("[data-gcat]").forEach((btn) => {
@@ -356,11 +484,12 @@ function renderGallery() {
   gridEl.innerHTML = filtered
     .map(
       (item) => `
-      <div class="gallery-item">
-        <div class="gallery-visual">${item.icon}</div>
-        <div class="gallery-caption">
-          <strong>${item.title}</strong>
-          <span>${item.category}</span>
+      <div class="group relative overflow-hidden rounded-2xl border border-white/10 bg-charcoal">
+        <img src="${item.img}" alt="${item.title}" class="w-full h-56 object-cover group-hover:scale-105 transition duration-500" />
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent"></div>
+        <div class="absolute bottom-3 left-4 right-4">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-gold">${item.category}</span>
+          <h4 class="text-sm font-bold text-white">${item.title}</h4>
         </div>
       </div>
     `
@@ -373,7 +502,7 @@ function renderReviews() {
   const countEl = document.getElementById("reviewCount");
   const avgEl = document.getElementById("avgRating");
 
-  countEl.textContent = 44 + state.reviews.length;
+  countEl.textContent = 125 + state.reviews.length;
   const avg =
     state.reviews.reduce((sum, r) => sum + Number(r.stars), 0) / state.reviews.length;
   avgEl.textContent = avg.toFixed(1);
@@ -381,15 +510,15 @@ function renderReviews() {
   list.innerHTML = state.reviews
     .map(
       (r) => `
-      <article class="card">
-        <div class="review-card-head">
+      <article class="bg-charcoal border border-white/10 rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-2">
           <div>
-            <strong>${r.name}</strong>
-            <span class="muted" style="margin-left:8px;">${r.date}</span>
+            <strong class="text-white text-sm">${r.name}</strong>
+            <span class="text-xs text-gray-500 ml-2">${r.date}</span>
           </div>
-          <span class="stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</span>
+          <span class="text-gold text-sm tracking-widest">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</span>
         </div>
-        <p class="muted">${r.comment}</p>
+        <p class="text-sm text-gray-300">${r.comment}</p>
       </article>
     `
     )
@@ -397,7 +526,7 @@ function renderReviews() {
 }
 
 // =========================================================
-// FLUJO DE RESERVA (MODAL 4 PASOS)
+// MODAL DE RESERVA (4 PASOS)
 // =========================================================
 function openBookingModal(rescheduleBooking = null) {
   if (rescheduleBooking) {
@@ -427,28 +556,44 @@ function openBookingModal(rescheduleBooking = null) {
   renderTimeSlots();
   updateModalStep();
 
-  document.getElementById("bookingModal").classList.remove("hidden");
+  const modal = document.getElementById("bookingModal");
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+  refreshIcons();
 }
 
 function closeBookingModal() {
-  document.getElementById("bookingModal").classList.add("hidden");
+  const modal = document.getElementById("bookingModal");
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
 }
 
 function renderBarberOptions() {
   const container = document.getElementById("barberSelector");
-  container.innerHTML = BARBERS.map(
-    (b) => `
-    <div class="barber-option ${state.selectedBarber.id === b.id ? "selected" : ""}" data-barber-id="${b.id}">
-      <div class="barber-avatar" style="width:52px;height:52px;font-size:1.1rem;">${b.initials}</div>
-      <strong>${b.name}</strong>
-      <p class="muted" style="font-size:0.8rem;margin-top:4px;">${b.role}</p>
-    </div>
-  `
-  ).join("");
+  container.innerHTML = BARBERS.map((b) => {
+    const selected = state.selectedBarber.id === b.id;
+    return `
+      <button
+        type="button"
+        data-barber-id="${b.id}"
+        class="p-4 rounded-xl border text-center transition ${
+          selected
+            ? "bg-gold/15 border-gold"
+            : "bg-obsidian border-white/10 hover:border-gold/50"
+        }"
+      >
+        <div class="w-12 h-12 mx-auto rounded-full bg-charcoal border border-gold/60 flex items-center justify-center font-serif font-bold text-gold-light mb-2">
+          ${b.initials}
+        </div>
+        <strong class="block text-sm text-white">${b.name}</strong>
+        <span class="block text-xs text-gray-400 mt-0.5">${b.role}</span>
+      </button>
+    `;
+  }).join("");
 
-  container.querySelectorAll("[data-barber-id]").forEach((el) => {
-    el.addEventListener("click", () => {
-      state.selectedBarber = BARBERS.find((b) => b.id === el.dataset.barberId);
+  container.querySelectorAll("[data-barber-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.selectedBarber = BARBERS.find((b) => b.id === btn.dataset.barberId);
       renderBarberOptions();
     });
   });
@@ -459,19 +604,24 @@ function renderDateSelector() {
   const container = document.getElementById("dateSelector");
 
   container.innerHTML = days
-    .map(
-      (d) => `
-      <button
-        type="button"
-        class="date-card ${state.selectedDate && state.selectedDate.iso === d.iso ? "selected" : ""}"
-        data-iso="${d.iso}"
-      >
-        <span>${d.dayName}</span>
-        <strong>${d.dayNum}</strong>
-        <span>${d.month}</span>
-      </button>
-    `
-    )
+    .map((d) => {
+      const selected = state.selectedDate && state.selectedDate.iso === d.iso;
+      return `
+        <button
+          type="button"
+          data-iso="${d.iso}"
+          class="min-w-[72px] py-2.5 px-2 rounded-xl border text-center shrink-0 transition ${
+            selected
+              ? "bg-gold border-gold text-obsidian"
+              : "bg-obsidian border-white/10 text-gray-200 hover:border-gold/50"
+          }"
+        >
+          <span class="block text-[11px] uppercase ${selected ? "text-obsidian/80" : "text-gray-400"}">${d.dayName}</span>
+          <strong class="block text-lg leading-tight">${d.dayNum}</strong>
+          <span class="block text-[11px] ${selected ? "text-obsidian/80" : "text-gray-400"}">${d.month}</span>
+        </button>
+      `;
+    })
     .join("");
 
   container.querySelectorAll("[data-iso]").forEach((btn) => {
@@ -488,17 +638,25 @@ function renderTimeSlots() {
     .map(
       ([period, slots]) => `
       <div>
-        <div class="time-group-title">${period}</div>
-        <div class="time-grid">
+        <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">${period}</p>
+        <div class="grid grid-cols-3 sm:grid-cols-4 gap-2">
           ${slots
-            .map(
-              (time) => `
-            <button
-              type="button"
-              class="time-btn ${state.selectedTime === time ? "selected" : ""}"
-              data-time="${time}"
-            >${time}</button>`
-            )
+            .map((time) => {
+              const selected = state.selectedTime === time;
+              return `
+                <button
+                  type="button"
+                  data-time="${time}"
+                  class="py-2 rounded-lg text-xs font-semibold border transition ${
+                    selected
+                      ? "bg-gold border-gold text-obsidian"
+                      : "bg-obsidian border-white/10 text-gray-200 hover:border-gold/50"
+                  }"
+                >
+                  ${time}
+                </button>
+              `;
+            })
             .join("")}
         </div>
       </div>
@@ -514,26 +672,17 @@ function renderTimeSlots() {
   });
 }
 
-function renderStep3Summary() {
-  const total = state.selectedServices.reduce((acc, s) => acc + s.price, 0);
-  const el = document.getElementById("step3Summary");
-  el.innerHTML = `
-    <strong>Resumen:</strong> ${state.selectedServices.map((s) => s.name).join(", ")}<br />
-    <strong>Barbero:</strong> ${state.selectedBarber.name} •
-    <strong>Fecha:</strong> ${state.selectedDate.label} a las ${state.selectedTime}<br />
-    <strong>Total:</strong> <span style="color:var(--gold-light);font-weight:700;">${formatCOP(total)}</span>
-  `;
-}
-
 function updateModalStep() {
   document.querySelectorAll(".step-pane").forEach((pane, idx) => {
-    pane.classList.toggle("active", idx + 1 === state.currentStep);
+    const isActive = idx + 1 === state.currentStep;
+    pane.classList.toggle("hidden", !isActive);
+    pane.classList.toggle("active", isActive);
   });
 
-  document.querySelectorAll(".stepper .step").forEach((stepEl) => {
-    const stepNum = Number(stepEl.dataset.step);
-    stepEl.classList.toggle("active", stepNum === state.currentStep);
-    stepEl.classList.toggle("done", stepNum < state.currentStep);
+  document.querySelectorAll(".step-item").forEach((el) => {
+    const stepNum = Number(el.dataset.step);
+    el.classList.toggle("active", stepNum === state.currentStep);
+    el.classList.toggle("done", stepNum < state.currentStep);
   });
 
   const footer = document.getElementById("modalFooter");
@@ -549,7 +698,12 @@ function updateModalStep() {
   }
 
   if (state.currentStep === 3) {
-    renderStep3Summary();
+    const total = state.selectedServices.reduce((acc, s) => acc + s.price, 0);
+    document.getElementById("step3Summary").innerHTML = `
+      <p><strong class="text-white">Servicios:</strong> ${state.selectedServices.map((s) => s.name).join(", ")}</p>
+      <p class="mt-1"><strong class="text-white">Barbero:</strong> ${state.selectedBarber.name} · <strong class="text-white">Fecha:</strong> ${state.selectedDate.label} (${state.selectedTime})</p>
+      <p class="mt-1"><strong class="text-white">Total:</strong> <span class="text-gold-light font-bold">${formatCOP(total)}</span></p>
+    `;
   }
 }
 
@@ -597,17 +751,18 @@ function confirmBooking() {
 
   document.getElementById("ticketCode").textContent = booking.code;
   document.getElementById("ticketDetails").innerHTML = `
-    <div class="ticket-row"><span class="muted">Cliente</span><strong>${booking.clientName}</strong></div>
-    <div class="ticket-row"><span class="muted">Servicios</span><strong>${booking.services.map((s) => s.name).join(", ")}</strong></div>
-    <div class="ticket-row"><span class="muted">Barbero</span><strong>${booking.barber}</strong></div>
-    <div class="ticket-row"><span class="muted">Fecha y Hora</span><strong>${booking.dateLabel} • ${booking.time}</strong></div>
-    <div class="ticket-row"><span class="muted">Pago en sede</span><strong>${booking.paymentMethod}</strong></div>
-    <div class="ticket-row"><span class="muted">Total</span><strong style="color:var(--gold-light);">${formatCOP(booking.totalPrice)}</strong></div>
+    <div class="flex justify-between"><span class="text-gray-400">Cliente</span><strong class="text-white">${booking.clientName}</strong></div>
+    <div class="flex justify-between"><span class="text-gray-400">Servicios</span><strong class="text-white text-right">${booking.services.map((s) => s.name).join(", ")}</strong></div>
+    <div class="flex justify-between"><span class="text-gray-400">Barbero</span><strong class="text-white">${booking.barber}</strong></div>
+    <div class="flex justify-between"><span class="text-gray-400">Fecha y Hora</span><strong class="text-white">${booking.dateLabel} · ${booking.time}</strong></div>
+    <div class="flex justify-between"><span class="text-gray-400">Pago en sede</span><strong class="text-white">${booking.paymentMethod}</strong></div>
+    <div class="flex justify-between pt-2 border-t border-white/10"><span class="text-gray-400">Total</span><strong class="text-gold-light text-base">${formatCOP(booking.totalPrice)}</strong></div>
   `;
 
   state.currentStep = 4;
   updateModalStep();
   updateAppointmentsUI();
+  refreshIcons();
   showToast(state.rescheduleId ? "Cita reprogramada con éxito." : "¡Reserva confirmada!");
 }
 
@@ -631,30 +786,30 @@ function openWhatsappConfirmation(booking) {
 // =========================================================
 function updateAppointmentsUI() {
   document.getElementById("appointmentsBadge").textContent = state.appointments.length;
-  document.getElementById("bookingCount").textContent = 778 + state.appointments.length;
+  document.getElementById("bookingCount").textContent = `+${(1240 + state.appointments.length).toLocaleString("en-US")}`;
 
   const list = document.getElementById("appointmentsList");
   if (state.appointments.length === 0) {
-    list.innerHTML = `<p class="empty-state">No tienes citas guardadas todavía.</p>`;
+    list.innerHTML = `<p class="text-center text-sm text-gray-400 py-10">No tienes citas guardadas todavía.</p>`;
     return;
   }
 
   list.innerHTML = state.appointments
     .map(
       (a) => `
-      <div class="appointment-item">
-        <div class="appointment-top">
-          <span class="appointment-code">${a.code}</span>
-          <strong>${formatCOP(a.totalPrice)}</strong>
+      <div class="bg-obsidian border border-white/10 rounded-xl p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="font-serif text-sm font-bold text-gold-light">${a.code}</span>
+          <strong class="text-sm text-white">${formatCOP(a.totalPrice)}</strong>
         </div>
-        <p><strong>${a.services.map((s) => s.name).join(", ")}</strong></p>
-        <p class="muted">📅 ${a.dateLabel} • ${a.time}</p>
-        <p class="muted">🧔 ${a.barber} • 💳 ${a.paymentMethod}</p>
-        <div class="appointment-actions">
-          <button type="button" class="btn btn-outline btn-sm" data-reschedule="${a.code}">
+        <p class="text-sm font-semibold text-white">${a.services.map((s) => s.name).join(", ")}</p>
+        <p class="text-xs text-gray-400">📅 ${a.dateLabel} · ${a.time}</p>
+        <p class="text-xs text-gray-400">🧔 ${a.barber} · 💳 ${a.paymentMethod}</p>
+        <div class="flex gap-2 pt-2">
+          <button type="button" data-reschedule="${a.code}" class="flex-1 py-2 rounded-lg bg-slatecard border border-white/10 hover:border-gold/50 text-xs font-semibold text-white">
             🔄 Reprogramar
           </button>
-          <button type="button" class="btn btn-danger btn-sm" data-cancel="${a.code}">
+          <button type="button" data-cancel="${a.code}" class="px-3 py-2 rounded-lg bg-red-500/15 border border-red-500/30 hover:bg-red-500 text-xs font-semibold text-red-300 hover:text-white transition">
             Cancelar
           </button>
         </div>
@@ -667,7 +822,9 @@ function updateAppointmentsUI() {
     btn.addEventListener("click", () => {
       const booking = state.appointments.find((a) => a.code === btn.dataset.reschedule);
       if (booking) {
-        document.getElementById("appointmentsDrawer").classList.add("hidden");
+        const drawer = document.getElementById("appointmentsDrawer");
+        drawer.classList.add("hidden");
+        drawer.classList.remove("flex");
         openBookingModal(booking);
       }
     });
@@ -684,38 +841,19 @@ function updateAppointmentsUI() {
 }
 
 // =========================================================
-// EVENTOS GLOBALES E INICIALIZACIÓN
+// EVENTOS GLOBALES
 // =========================================================
 function updateFollowUI() {
-  const btn = document.getElementById("btnFollow");
-  btn.innerHTML = `${state.following ? "✓ Siguiendo" : "+ Seguir"} <span id="followersCount" class="pill-count">${state.followers}</span>`;
+  document.getElementById("followText").textContent = state.following ? "Siguiendo" : "Seguir";
+  document.getElementById("followersCount").textContent = state.followers;
 }
 
 function initEvents() {
-  // Tabs
-  document.querySelectorAll(".tab-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
-    });
-  });
-
-  // Buscador
   document.getElementById("serviceSearch").addEventListener("input", (e) => {
     state.searchQuery = e.target.value;
     renderServices();
   });
 
-  // Limpiar carrito
-  document.getElementById("btnClearCart").addEventListener("click", () => {
-    state.selectedServices = [];
-    renderServices();
-    renderSummary();
-  });
-
-  // Seguir y Compartir
   document.getElementById("btnFollow").addEventListener("click", () => {
     state.following = !state.following;
     state.followers += state.following ? 1 : -1;
@@ -726,21 +864,18 @@ function initEvents() {
   });
 
   document.getElementById("btnShare").addEventListener("click", async () => {
-    const shareUrl = window.location.href;
     try {
-      await navigator.clipboard.writeText(shareUrl);
+      await navigator.clipboard.writeText(window.location.href);
       showToast("Enlace copiado al portapapeles.");
     } catch {
-      showToast("Comparte esta página: " + shareUrl);
+      showToast("Comparte esta página: " + window.location.href);
     }
   });
 
-  // WhatsApp directo en sección ubicación
   document.getElementById("btnDirectWhatsapp").addEventListener("click", () => {
     window.open(`https://wa.me/${BARBERSHOP_WHATSAPP}?text=Hola%20Proyecto%20Barber%C3%ADa,%20quiero%20m%C3%A1s%20informaci%C3%B3n.`, "_blank");
   });
 
-  // Reseñas
   document.getElementById("reviewForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const name = document.getElementById("reviewName").value.trim();
@@ -755,7 +890,6 @@ function initEvents() {
     showToast("¡Gracias por compartir tu reseña!");
   });
 
-  // Abrir/Cerrar Modal de Reserva
   document.getElementById("btnStartBooking").addEventListener("click", () => openBookingModal());
   document.getElementById("btnMobileBooking").addEventListener("click", () => openBookingModal());
   document.getElementById("btnCloseBooking").addEventListener("click", closeBookingModal);
@@ -766,7 +900,6 @@ function initEvents() {
     closeBookingModal();
   });
 
-  // Navegación del stepper
   document.getElementById("btnPrevStep").addEventListener("click", () => {
     if (state.currentStep > 1) {
       state.currentStep--;
@@ -789,19 +922,22 @@ function initEvents() {
     }
   });
 
-  // Botón WhatsApp del Ticket
   document.getElementById("btnSendWhatsapp").addEventListener("click", () => {
     if (state.lastConfirmedBooking) {
       openWhatsappConfirmation(state.lastConfirmedBooking);
     }
   });
 
-  // Drawer Mis Citas
   document.getElementById("btnOpenAppointments").addEventListener("click", () => {
-    document.getElementById("appointmentsDrawer").classList.remove("hidden");
+    const drawer = document.getElementById("appointmentsDrawer");
+    drawer.classList.remove("hidden");
+    drawer.classList.add("flex");
   });
+
   document.getElementById("btnCloseDrawer").addEventListener("click", () => {
-    document.getElementById("appointmentsDrawer").classList.add("hidden");
+    const drawer = document.getElementById("appointmentsDrawer");
+    drawer.classList.add("hidden");
+    drawer.classList.remove("flex");
   });
 }
 
@@ -816,4 +952,5 @@ document.addEventListener("DOMContentLoaded", () => {
   renderReviews();
   updateAppointmentsUI();
   initEvents();
+  refreshIcons();
 });
